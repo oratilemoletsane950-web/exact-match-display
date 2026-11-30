@@ -2,7 +2,7 @@
  * OBSIDIAN LABS — site content and configuration.
  *
  * Single source of truth for navigation, services, industries, the
- * exhibition templates and the researched search vocabulary.
+ * the researched search vocabulary.
  */
 
 /**

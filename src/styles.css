@@ -8,7 +8,6 @@
  * OBSIDIAN LABS — design system
  * Editorial luxury: obsidian black, warm ivory, champagne gold.
  * Display serif for voice, geometric sans for interface, mono for labels.
- * Exhibition templates override the local tokens in `.tpl` scopes.
  */
 
 @theme inline {
@@ -388,94 +387,6 @@
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
-}
-
-/* ==================================================== EXHIBITION SCOPES
- * Each template is a self-contained design language. These local tokens
- * are consumed by the template components via var(--tpl-*).
- */
-
-.tpl {
-  --tpl-bg: #0b0b0c;
-  --tpl-fg: #f6f2e9;
-  --tpl-muted: rgba(246, 242, 233, 0.6);
-  --tpl-accent: #b89355;
-  --tpl-line: rgba(246, 242, 233, 0.18);
-  --tpl-surface: #101113;
-  background-color: var(--tpl-bg);
-  color: var(--tpl-fg);
-}
-
-.tpl-hotel {
-  --tpl-bg: #12100d;
-  --tpl-fg: #f3ead9;
-  --tpl-muted: rgba(243, 234, 217, 0.62);
-  --tpl-accent: #c9a86a;
-  --tpl-line: rgba(201, 168, 106, 0.28);
-  --tpl-surface: #1a1712;
-}
-
-.tpl-estate {
-  --tpl-bg: #f4f2ee;
-  --tpl-fg: #1b1a17;
-  --tpl-muted: #6b675f;
-  --tpl-accent: #7c6544;
-  --tpl-line: rgba(27, 26, 23, 0.16);
-  --tpl-surface: #eceae5;
-}
-
-.tpl-legal {
-  --tpl-bg: #0f1a2b;
-  --tpl-fg: #eef1f5;
-  --tpl-muted: rgba(238, 241, 245, 0.62);
-  --tpl-accent: #c2ab7c;
-  --tpl-line: rgba(238, 241, 245, 0.18);
-  --tpl-surface: #14213a;
-}
-
-.tpl-clinic {
-  --tpl-bg: #f4f7f4;
-  --tpl-fg: #16261f;
-  --tpl-muted: #55705f;
-  --tpl-accent: #3f7a5f;
-  --tpl-line: rgba(22, 38, 31, 0.14);
-  --tpl-surface: #e6efe9;
-}
-
-.tpl-retail {
-  --tpl-bg: #f7f6f4;
-  --tpl-fg: #111111;
-  --tpl-muted: #6f6c68;
-  --tpl-accent: #111111;
-  --tpl-line: rgba(17, 17, 17, 0.14);
-  --tpl-surface: #ffffff;
-}
-
-.tpl-dining {
-  --tpl-bg: #0d0a08;
-  --tpl-fg: #f2e7d8;
-  --tpl-muted: rgba(242, 231, 216, 0.6);
-  --tpl-accent: #b06f3f;
-  --tpl-line: rgba(176, 111, 63, 0.3);
-  --tpl-surface: #171210;
-}
-
-.tpl-serif {
-  font-family: var(--font-serif);
-  font-weight: 300;
-}
-
-.tpl-sans {
-  font-family: var(--font-sans);
-  font-weight: 300;
-}
-
-.tpl-label {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--tpl-accent);
 }
 
 /* ===================================================== PORTFOLIO SYSTEM

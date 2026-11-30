@@ -178,7 +178,7 @@ export const getAvailability = createServerFn({ method: "GET" }).handler(async (
 export type AvailabilityResult = Awaited<ReturnType<typeof getAvailability>>;
 
 export const bookConsultation = createServerFn({ method: "POST" })
-  .inputValidator(parseInput)
+  .validator(parseInput)
   .handler(async ({ data }) => {
     // Honeypot fields are filled by bots and never by people.
     if (data.website) return { ok: false as const, error: "rejected" as const };
