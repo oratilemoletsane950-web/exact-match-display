@@ -291,6 +291,15 @@ function AboutPage() {
                 property are handled by the company, and our terms and privacy policy are published
                 on this site.
               </p>
+              <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-muted-foreground">
+                The best evidence of how we work is what we have shipped: five independent platforms
+                covering biblical research, sports reference, product discovery, financial
+                intelligence and developer education.{" "}
+                <Link to="/projects" className="text-[color:var(--gold-text)] underline">
+                  See the projects
+                </Link>
+                .
+              </p>
             </Reveal>
             <Reveal delay={100} className="md:col-span-5 md:justify-self-end">
               <p className="label-mono text-muted-foreground">Correspondence</p>
@@ -303,8 +312,14 @@ function AboutPage() {
               <p className="label-mono mt-6 text-muted-foreground">
                 {SITE.city} · {SITE.region} · {SITE.country}
               </p>
-              <Link to="/contact" className="lux-btn mt-8">
-                Contact the studio
+              <Link to="/book" className="lux-btn mt-8">
+                Book a consultation
+              </Link>
+              <Link
+                to="/contact"
+                className="label-mono link-underline hover:link-underline-hover mt-5 inline-block text-[color:var(--gold-text)]"
+              >
+                Or send an enquiry →
               </Link>
             </Reveal>
           </div>

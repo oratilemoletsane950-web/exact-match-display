@@ -5,7 +5,7 @@ import { absoluteUrl, SITE } from "@/lib/site";
 
 const TITLE = "Legal Notice & Disclaimer | Obsidian Labs Software";
 const DESCRIPTION =
-  "Company information, intellectual property notice and disclaimers for the Obsidian Labs Software website, including the illustrative nature of exhibition templates.";
+  "Company information, intellectual property notice and disclaimers for the Obsidian Labs Software website, including the illustrative nature of the concept portfolio and the third-party projects linked from it.";
 
 export const Route = createFileRoute("/legal-notice")({
   head: () => ({
@@ -59,9 +59,10 @@ function LegalNoticePage() {
         {
           heading: "Exhibition and illustrative content",
           paragraphs: [
-            "The exhibition templates on this website are original concept designs created by us. Every business, brand, person, address, telephone number, price, menu and policy shown inside a template is fictitious and exists only to demonstrate design.",
+            "The portfolio templates on this website are original concept designs created by us. Every business, brand, person, address, telephone number, price, menu and policy shown inside a template is fictitious and exists only to demonstrate design.",
             "No template represents a real client, a real business, an endorsement or a partnership. Forms inside templates do not submit data and no booking, order, appointment or reservation is created.",
-            "Photography used in the exhibition is original illustrative imagery generated for this website. No third-party brand assets, client work or copyrighted designs from other companies are reproduced.",
+            "Photography used in the concept portfolio is original illustrative imagery produced for this website. No third-party brand assets, client work or copyrighted designs from other companies are reproduced.",
+            "The Selected Projects section links to independently operated websites designed and developed by us. Those sites carry their own terms, privacy notices and content policies, and they are responsible for the information published on them.",
           ],
         },
         {

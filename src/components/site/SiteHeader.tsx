@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { Logo } from "@/components/site/Logo";
+import { track } from "@/lib/analytics";
 import { MAILTO, NAV } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -57,13 +58,13 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
       <div className="shell flex h-20 items-center justify-between gap-8">
         <Link
           to="/"
-          aria-label="Obsidian Labs — home"
+          aria-label="Obsidian Labs Software — home"
           className="shrink-0 transition-opacity hover:opacity-80"
         >
           <Logo tone={light ? "light" : "dark"} />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-9">
+        <nav aria-label="Primary" className="hidden items-center gap-4 lg:flex xl:gap-7">
           {NAV.map((item) => (
             <Link
               key={item.href}
@@ -82,17 +83,18 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href={MAILTO}
+          <Link
+            to="/book"
+            onClick={() => track("start_project_click", { source: "header" })}
             className={cn(
-              "label-mono hidden px-6 py-3.5 transition-colors sm:inline-flex",
+              "label-mono hidden px-5 py-3.5 transition-colors sm:inline-flex",
               light
                 ? "border border-[#c9ab77] bg-[#c9ab77] text-[#0b0b0c] hover:bg-transparent hover:text-[#f6f2e9]"
                 : "border border-[#0b0b0c] bg-[#0b0b0c] text-[#f6f2e9] hover:bg-transparent hover:text-[#0b0b0c]",
             )}
           >
-            Start a project
-          </a>
+            Book a call
+          </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -130,8 +132,18 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                 </li>
               ))}
             </ul>
-            <a href={MAILTO} onClick={() => setOpen(false)} className="lux-btn mt-8 w-full">
-              Start a project
+            <Link
+              to="/book"
+              onClick={() => {
+                track("start_project_click", { source: "mobile_menu" });
+                setOpen(false);
+              }}
+              className="lux-btn mt-8 w-full"
+            >
+              Book a consultation
+            </Link>
+            <a href={MAILTO} onClick={() => setOpen(false)} className="lux-btn-ghost mt-3 w-full">
+              Email the studio
             </a>
             <p className="label-mono mt-8 text-muted-foreground">Bloemfontein · Free State · ZA</p>
           </nav>

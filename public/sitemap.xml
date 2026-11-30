@@ -1,1092 +1,1098 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>https://continentalobsidian.netlify.app/</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/services</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/services</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/industries</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/industries</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/exhibition</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/og.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/og.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/about</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/about</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/contact</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/contact</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/banking</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/banking</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/banking.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/banking.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/banking/commercial-bank</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/banking/commercial-bank</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/banking.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/banking.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/banking/digital-bank</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/banking/digital-bank</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/banking.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/banking.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/banking/investment-bank</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/banking/investment-bank</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/banking.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/banking.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/banking/private-banking</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/banking/private-banking</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/banking.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/banking.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/banking/credit-union</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/banking/credit-union</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/banking.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/banking.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/banking/insurance-company</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/banking/insurance-company</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/banking.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/banking.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/banking/fintech-startup</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/banking/fintech-startup</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/banking.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/banking.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/banking/cryptocurrency-exchange</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/banking/cryptocurrency-exchange</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/banking.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/banking.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/banking/wealth-management</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/banking/wealth-management</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/banking.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/banking.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/banking/loan-mortgage-provider</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/banking/loan-mortgage-provider</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/banking.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/banking.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/healthcare</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/healthcare.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/healthcare/private-hospital</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/healthcare.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/healthcare/medical-practice</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/healthcare.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/healthcare/dental-clinic</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/healthcare.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/healthcare/pharmacy</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/healthcare.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/healthcare/mental-health-clinic</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/healthcare.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/healthcare/veterinary-clinic</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/healthcare.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/healthcare/telehealth-platform</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/healthcare.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/healthcare/laboratory</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/healthcare.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/healthcare/physiotherapy-centre</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/healthcare.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/healthcare/cosmetic-surgery-clinic</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/healthcare.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/retail</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/healthcare</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/retail.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/healthcare.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/retail/fashion-store</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/healthcare/private-hospital</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/retail.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/healthcare.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/retail/electronics-store</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/healthcare/medical-practice</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/retail.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/healthcare.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/retail/furniture-store</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/healthcare/dental-clinic</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/retail.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/healthcare.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/retail/supermarket</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/healthcare/pharmacy</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/retail.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/healthcare.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/retail/jewellery-store</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/healthcare/mental-health-clinic</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/retail.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/healthcare.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/retail/beauty-store</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/healthcare/veterinary-clinic</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/retail.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/healthcare.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/retail/sports-retailer</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/healthcare/telehealth-platform</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/retail.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/healthcare.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/retail/automotive-parts-store</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/healthcare/laboratory</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/retail.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/healthcare.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/retail/general-marketplace</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/healthcare/physiotherapy-centre</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/retail.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/healthcare.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/retail/sneaker-store</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/healthcare/cosmetic-surgery-clinic</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/retail.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/healthcare.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/hospitality</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/hospitality.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/hospitality/luxury-hotel</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/hospitality.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/hospitality/boutique-hotel</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/hospitality.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/hospitality/resort</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/hospitality.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/hospitality/travel-agency</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/hospitality.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/hospitality/airline</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/hospitality.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/hospitality/restaurant</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/hospitality.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/hospitality/coffee-shop</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/hospitality.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/hospitality/fine-dining</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/hospitality.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/hospitality/airbnb-rentals</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/hospitality.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/hospitality/safari-lodge</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/hospitality.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/education</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/retail</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/education.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/retail.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/education/university</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/retail/fashion-store</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/education.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/retail.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/education/primary-school</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/retail/electronics-store</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/education.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/retail.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/education/high-school</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/retail/furniture-store</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/education.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/retail.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/education/online-academy</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/retail/supermarket</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/education.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/retail.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/education/learning-management-system</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/retail/jewellery-store</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/education.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/retail.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/education/coding-bootcamp</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/retail/beauty-store</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/education.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/retail.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/education/online-course-marketplace</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/retail/sports-retailer</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/education.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/retail.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/education/tutoring-platform</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/retail/automotive-parts-store</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/education.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/retail.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/education/corporate-training</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/retail/general-marketplace</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/education.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/retail.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/education/educational-institution-portal</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/retail/sneaker-store</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/education.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/retail.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/technology</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/hospitality</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/technology.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/hospitality.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/technology/saas-company</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/hospitality/luxury-hotel</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/technology.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/hospitality.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/technology/software-development-agency</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/hospitality/boutique-hotel</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/technology.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/hospitality.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/technology/ai-company</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/hospitality/resort</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/technology.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/hospitality.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/technology/cybersecurity-company</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/hospitality/travel-agency</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/technology.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/hospitality.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/technology/cloud-computing</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/hospitality/airline</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/technology.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/hospitality.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/technology/mobile-app-company</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/hospitality/restaurant</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/technology.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/hospitality.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/technology/it-consultancy</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/hospitality/coffee-shop</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/technology.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/hospitality.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/technology/web-hosting-company</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/hospitality/fine-dining</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/technology.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/hospitality.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/technology/data-analytics-company</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/hospitality/airbnb-rentals</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/technology.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/hospitality.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/technology/game-development-studio</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/hospitality/safari-lodge</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/technology.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/hospitality.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/property</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/education</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/property.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/education.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/property/luxury-real-estate</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/education/university</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/property.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/education.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/property/residential-property-agency</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/education/primary-school</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/property.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/education.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/property/commercial-property</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/education/high-school</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/property.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/education.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/property/property-development</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/education/online-academy</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/property.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/education.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/property/construction-company</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/education/learning-management-system</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/property.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/education.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/property/architecture-studio</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/education/coding-bootcamp</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/property.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/education.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/property/interior-design-studio</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/education/online-course-marketplace</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/property.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/education.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/property/property-management</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/education/tutoring-platform</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/property.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/education.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/property/rental-platform</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/education/corporate-training</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/property.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/education.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/property/real-estate-investment</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/education/educational-institution-portal</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/property.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/education.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/automotive</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/technology</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/automotive.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/technology.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/automotive/luxury-car-dealership</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/technology/saas-company</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/automotive.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/technology.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/automotive/used-car-dealership</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/technology/software-development-agency</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/automotive.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/technology.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/automotive/electric-vehicle-brand</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/technology/ai-company</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/automotive.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/technology.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/automotive/motorcycle-brand</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/technology/cybersecurity-company</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/automotive.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/technology.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/automotive/car-rental</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/technology/cloud-computing</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/automotive.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/technology.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/automotive/logistics-company</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/technology/mobile-app-company</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/automotive.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/technology.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/automotive/transport-company</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/technology/it-consultancy</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/automotive.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/technology.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/automotive/automotive-repair</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/technology/web-hosting-company</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/automotive.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/technology.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/automotive/vehicle-marketplace</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/technology/data-analytics-company</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/automotive.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/technology.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/automotive/automotive-manufacturing</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/technology/game-development-studio</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/automotive.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/technology.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/professional</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/property</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/professional.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/property.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/professional/law-firm</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/property/luxury-real-estate</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/professional.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/property.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/professional/accounting-firm</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/property/residential-property-agency</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/professional.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/property.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/professional/consulting-agency</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/property/commercial-property</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/professional.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/property.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/professional/marketing-agency</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/property/property-development</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/professional.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/property.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/professional/recruitment-agency</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/property/construction-company</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/professional.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/property.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/professional/business-consultancy</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/property/architecture-studio</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/professional.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/property.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/professional/architecture-consultancy</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/property/interior-design-studio</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/professional.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/property.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/professional/financial-advisory</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/property/property-management</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/professional.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/property.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/professional/hr-consultancy</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/property/rental-platform</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/professional.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/property.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/professional/corporate-services</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/property/real-estate-investment</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/professional.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/property.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/creative</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/automotive</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/creative.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/automotive.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/creative/music-streaming</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/automotive/luxury-car-dealership</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/creative.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/automotive.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/creative/record-label</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/automotive/used-car-dealership</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/creative.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/automotive.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/creative/film-production</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/automotive/electric-vehicle-brand</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/creative.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/automotive.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/creative/photography-studio</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/automotive/motorcycle-brand</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/creative.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/automotive.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/creative/gaming-platform</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/automotive/car-rental</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/creative.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/automotive.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/creative/event-management</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/automotive/logistics-company</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/creative.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/automotive.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/creative/fitness-brand</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/automotive/transport-company</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/creative.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/automotive.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/creative/fashion-magazine</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/automotive/automotive-repair</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/creative.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/automotive.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/creative/influencer-creator-platform</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/automotive/vehicle-marketplace</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/creative.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/automotive.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/portfolio/creative/art-gallery</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/automotive/automotive-manufacturing</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://continentalobsidian.netlify.app/images/portfolio/creative.jpg</image:loc>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/automotive.jpg</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/exhibition/hospitality</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/professional</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/professional.jpg</image:loc>
+    </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/exhibition/real-estate</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/professional/law-firm</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/professional.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/professional/accounting-firm</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/professional.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/professional/consulting-agency</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/professional.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/professional/marketing-agency</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/professional.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/professional/recruitment-agency</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/professional.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/professional/business-consultancy</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/professional.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/professional/architecture-consultancy</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/professional.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/professional/financial-advisory</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/professional.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/professional/hr-consultancy</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/professional.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/professional/corporate-services</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/professional.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/creative</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/creative.jpg</image:loc>
+    </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/exhibition/legal</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/creative/music-streaming</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/creative.jpg</image:loc>
+    </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/exhibition/healthcare</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/creative/record-label</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/creative.jpg</image:loc>
+    </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/exhibition/retail</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/creative/film-production</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/creative.jpg</image:loc>
+    </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/exhibition/dining</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/creative/photography-studio</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/creative.jpg</image:loc>
+    </image:image>
   </url>
-  <url>
-    <loc>https://continentalobsidian.netlify.app/terms</loc>
-    <lastmod>2026-11-22</lastmod>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/creative/gaming-platform</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/creative.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/creative/event-management</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/creative.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/creative/fitness-brand</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/creative.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/creative/fashion-magazine</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/creative.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/creative/influencer-creator-platform</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/creative.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/portfolio/creative/art-gallery</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://obsidianlabssoftware.netlify.app/images/portfolio/creative.jpg</image:loc>
+    </image:image>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/terms</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/privacy</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+<url>
+    <loc>https://obsidianlabssoftware.netlify.app/legal-notice</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://continentalobsidian.netlify.app/privacy</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://obsidianlabssoftware.netlify.app/projects</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://continentalobsidian.netlify.app/legal-notice</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://obsidianlabssoftware.netlify.app/book</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://obsidianlabssoftware.netlify.app/services/custom-software-development</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://obsidianlabssoftware.netlify.app/services/website-development</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://obsidianlabssoftware.netlify.app/services/web-application-development</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://obsidianlabssoftware.netlify.app/services/saas-development</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://obsidianlabssoftware.netlify.app/services/database-and-information-systems</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://obsidianlabssoftware.netlify.app/services/business-technology-solutions</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>

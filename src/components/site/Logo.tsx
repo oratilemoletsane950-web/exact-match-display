@@ -93,7 +93,7 @@ export function Logo({
   return (
     <span
       role="img"
-      aria-label="Obsidian Labs"
+      aria-label="Obsidian Labs Software"
       className={cn(
         "inline-flex items-center gap-3",
         tone === "light" ? "text-[#f6f2e9]" : "text-[#0b0b0c]",
@@ -113,12 +113,12 @@ export function Logo({
         <span
           className={cn(
             "mt-[0.45em] self-center font-light uppercase",
-            compact ? "text-[0.44rem] tracking-[0.52em]" : "text-[0.54rem] tracking-[0.6em]",
+            compact ? "text-[0.44rem] tracking-[0.34em]" : "text-[0.52rem] tracking-[0.4em]",
             "ml-[0.3em]",
             tone === "light" ? "text-[#c9ab77]" : "text-[#8a7350]",
           )}
         >
-          Labs
+          Labs Software
         </span>
       </span>
     </span>

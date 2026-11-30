@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { AnalyticsTag } from "../components/site/AnalyticsTag";
 import { LogoMark } from "../components/site/Logo";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { absoluteUrl, SITE } from "../lib/site";
@@ -23,15 +24,15 @@ function NotFoundComponent() {
         <p className="label-mono mt-8 text-[#c9ab77]">Error 404</p>
         <h1 className="display-md mt-4 text-[#f6f2e9]">This page has moved on.</h1>
         <p className="mt-4 text-sm leading-relaxed text-[#f6f2e9]/60">
-          The page you are looking for does not exist. The exhibition and the services pages are the
-          best place to start again.
+          The page you are looking for does not exist. Our projects and services pages are the best
+          place to start again.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Link to="/" className="lux-btn">
             Return home
           </Link>
-          <Link to="/exhibition" className="lux-btn-ghost">
-            Exhibition
+          <Link to="/projects" className="lux-btn-ghost">
+            Our work
           </Link>
         </div>
       </div>
@@ -78,14 +79,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${SITE.name} Software | Software Development in ${SITE.city}` },
+      { title: `${SITE.brand} | Software Development in ${SITE.city}` },
       { name: "description", content: SITE.description },
       { name: "author", content: SITE.legalName },
-      { name: "application-name", content: SITE.name },
+      { name: "application-name", content: SITE.brand },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { name: "format-detection", content: "telephone=no" },
       { name: "theme-color", content: "#0b0b0c" },
-      { property: "og:site_name", content: SITE.name },
+      { property: "og:site_name", content: SITE.brand },
       { property: "og:locale", content: "en_ZA" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: absoluteUrl("/images/og.jpg") },
@@ -141,6 +142,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AnalyticsTag />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>

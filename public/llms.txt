@@ -1,19 +1,36 @@
 # Obsidian Labs Software
 
-> Software development studio in Bloemfontein, Free State, South Africa. We design and build websites, mobile applications and business systems for owner-led companies — hospitality, property, legal, healthcare, retail and dining. Operated by Continental Obsidian Ltd.
+> Software engineering and digital product studio in Bloemfontein, Free State, South Africa. We design and build custom websites, web applications, SaaS platforms, databases, information systems and business systems for companies in South Africa and internationally. Operated by Continental Obsidian Ltd.
 
-Canonical site: https://continentalobsidian.netlify.app
+Canonical site: https://obsidianlabssoftware.netlify.app
 Contact: continentalobsidian@gmail.com
+Consultations: one hour, Thursdays and Fridays, 12:00–16:00 SAST, by telephone or video call.
 
 ## Key pages
-- [Home](https://continentalobsidian.netlify.app/): services, selected work and studio principles
-- [Services](https://continentalobsidian.netlify.app/services): websites, applications and business systems
-- [Industries](https://continentalobsidian.netlify.app/industries): hospitality, real estate, legal, healthcare, retail, dining
-- [Exhibition](https://continentalobsidian.netlify.app/exhibition): six industry concept templates
-- [Portfolio](https://continentalobsidian.netlify.app/portfolio): 100 working website and app templates across ten industry groups
-- [About](https://continentalobsidian.netlify.app/about): the studio, approach and location
-- [Contact](https://continentalobsidian.netlify.app/contact): project enquiries
+- [Home](https://obsidianlabssoftware.netlify.app/): studio, services, selected projects and approach
+- [Services](https://obsidianlabssoftware.netlify.app/services): the six disciplines we build in
+- [Custom software development](https://obsidianlabssoftware.netlify.app/services/custom-software-development): business systems, booking engines, CRM, inventory
+- [Website development](https://obsidianlabssoftware.netlify.app/services/website-development): marketing, hospitality and commerce sites
+- [Web application development](https://obsidianlabssoftware.netlify.app/services/web-application-development): portals, member platforms and internal tools
+- [SaaS and digital product development](https://obsidianlabssoftware.netlify.app/services/saas-development): product definition through launch
+- [Database and information systems](https://obsidianlabssoftware.netlify.app/services/database-and-information-systems): data modelling, search, migration and reporting
+- [Business technology solutions](https://obsidianlabssoftware.netlify.app/services/business-technology-solutions): automation and system integration
+- [Projects](https://obsidianlabssoftware.netlify.app/projects): five shipped products
+- [Industries](https://obsidianlabssoftware.netlify.app/industries): hospitality, real estate, legal, healthcare, retail, dining
+- [Portfolio](https://obsidianlabssoftware.netlify.app/portfolio): 100 concept website and app templates across ten industry groups
+- [Book a consultation](https://obsidianlabssoftware.netlify.app/book): live availability and booking
+- [About](https://obsidianlabssoftware.netlify.app/about): the studio, approach and location
+- [Contact](https://obsidianlabssoftware.netlify.app/contact): project enquiries
+
+## Selected projects
+- [Scriptura Atlas](https://scriptura-atlas.netlify.app/): independent biblical research platform — original languages, cross-references, manuscripts and African Christian visual heritage
+- [Sportivora](https://sportivora.netlify.app/): interconnected sports encyclopedia — disciplines, competitions, governance, records and explainers
+- [Obsidian Atlas](https://obsidian-atlas.netlify.app/): universal product discovery and comparison across participating retailers
+- [Econaxis](https://econaxis.netlify.app/): independent global financial intelligence and education reference
+- [Software Development Society](https://agent-6b0cede4ad95--software-development-society.netlify.app/): members-only programming education community
 
 ## Notes
-- All exhibition and portfolio brands are illustrative concept work, not client claims.
-- Project enquiries are handled by email; there is no public pricing list.
+- Selected projects are real, publicly reachable products built by the studio.
+- Portfolio and industry brands are illustrative concept work, not client claims.
+- No pricing list is published; scope and price are quoted after a consultation.
+- Availability shown on the booking page includes held slots for scheduling privacy; no visitor identity is ever displayed.

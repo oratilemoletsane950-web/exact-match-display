@@ -1,0 +1,453 @@
+import { useEffect, useMemo, useState } from "react";
+
+import { formatDayLabel, formatRange, type SlotStatus } from "@/lib/booking";
+import { track } from "@/lib/analytics";
+import { bookConsultation, getAvailability, type AvailabilityResult } from "@/lib/booking.server";
+import { cn } from "@/lib/utils";
+
+type Choice = { date: string; hour: number };
+
+const FORMATS: Array<{ value: "phone" | "video"; label: string; hint: string }> = [
+  { value: "phone", label: "Telephone call", hint: "We call the number you give us." },
+  { value: "video", label: "Video call", hint: "We email a link before the appointment." },
+];
+
+export function BookingWidget() {
+  const [availability, setAvailability] = useState<AvailabilityResult | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [choice, setChoice] = useState<Choice | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [confirmation, setConfirmation] = useState<{
+    reference: string;
+    date: string;
+    hour: number;
+    format: "phone" | "video";
+    email: string;
+    emailDelivered: boolean;
+  } | null>(null);
+
+  const [fields, setFields] = useState({
+    name: "",
+    email: "",
+    company: "",
+    phone: "",
+    format: "phone" as "phone" | "video",
+    notes: "",
+    consent: false,
+    website: "",
+  });
+
+  const load = useMemo(
+    () => async () => {
+      setLoading(true);
+      setLoadError(null);
+      try {
+        const data = await getAvailability();
+        setAvailability(data);
+      } catch {
+        setLoadError("The calendar could not load. Please refresh, or email the studio directly.");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [],
+  );
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const days = availability?.days ?? [];
+  const openCount =
+    availability?.days.reduce(
+      (total, day) => total + day.slots.filter((slot) => slot.status === "open").length,
+      0,
+    ) ?? 0;
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!choice) {
+      setFormError("Choose an available time first.");
+      return;
+    }
+
+    setSubmitting(true);
+    setFormError(null);
+
+    try {
+      const result = await bookConsultation({
+        data: {
+          date: choice.date,
+          hour: choice.hour,
+          name: fields.name,
+          email: fields.email,
+          company: fields.company || undefined,
+          phone: fields.phone || undefined,
+          format: fields.format,
+          notes: fields.notes || undefined,
+          consent: fields.consent,
+          website: fields.website,
+        },
+      });
+
+      if (!result.ok) {
+        const messages: Record<string, string> = {
+          "slot-taken": "That time was taken while you were filling in the form. Please choose another slot.",
+          "name-required": "Please give your name.",
+          "email-invalid": "Please check your email address.",
+          "phone-required": "A telephone number is needed for a telephone consultation.",
+          "consent-required": "Please agree to the privacy notice so we can store your booking.",
+          "slot-unavailable": "That time is no longer available. Please pick another slot.",
+          rejected: "The booking could not be accepted. Please try again or email the studio.",
+        };
+        setFormError(messages[result.error] ?? "Something went wrong. Please try again.");
+        if (result.error === "slot-taken") {
+          setChoice(null);
+          void load();
+        }
+        return;
+      }
+
+      track("contact_form_submit", {
+        form: "consultation_booking",
+        appointment_date: result.date,
+        appointment_hour: result.hour,
+        format: result.format,
+      });
+      track("appointment_booked", {
+        appointment_date: result.date,
+        appointment_hour: result.hour,
+        format: result.format,
+      });
+
+      setConfirmation(result);
+      setChoice(null);
+      setFields({
+        name: "",
+        email: "",
+        company: "",
+        phone: "",
+        format: "phone",
+        notes: "",
+        consent: false,
+        website: "",
+      });
+      void load();
+    } catch {
+      setFormError("The booking could not be sent. Please try again, or email the studio.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  if (confirmation) {
+    return (
+      <div
+        role="status"
+        className="border border-[color:var(--rule-strong)] bg-[color:var(--card)] p-8 lg:p-10"
+      >
+        <p className="label-mono text-[color:var(--gold-text)]">Appointment confirmed</p>
+        <h3 className="mt-4 font-serif text-3xl">Your consultation is booked.</h3>
+        <dl className="mt-6 space-y-3 border-t border-[color:var(--rule)] pt-6 text-sm">
+          <div className="flex flex-wrap justify-between gap-3">
+            <dt className="text-muted-foreground">When</dt>
+            <dd className="text-right">
+              {formatDayLabel(confirmation.date)}, {formatRange(confirmation.hour)} SAST
+            </dd>
+          </div>
+          <div className="flex flex-wrap justify-between gap-3">
+            <dt className="text-muted-foreground">Format</dt>
+            <dd>{confirmation.format === "video" ? "Video call" : "Telephone call"}</dd>
+          </div>
+          <div className="flex flex-wrap justify-between gap-3">
+            <dt className="text-muted-foreground">Reference</dt>
+            <dd className="font-mono text-xs">{confirmation.reference}</dd>
+          </div>
+        </dl>
+        <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+          {confirmation.emailDelivered
+            ? `A confirmation email is on its way to ${confirmation.email}. `
+            : `The studio has been notified. If you do not receive a confirmation email at ${confirmation.email} within a day, email continentalobsidian@gmail.com. `}
+          {confirmation.format === "video"
+            ? "We will send the video call link before the appointment."
+            : "We will call the number you supplied at the booked time."}
+        </p>
+        <button
+          type="button"
+          onClick={() => setConfirmation(null)}
+          className="lux-btn-ghost mt-8"
+        >
+          Book another consultation
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      {/* ------------------------------------------------------- the calendar */}
+      <div className="lg:col-span-7">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h3 className="font-serif text-2xl md:text-3xl">Choose a time</h3>
+          <p className="label-mono text-muted-foreground">
+            {loading ? "Loading calendar" : `${openCount} open slots`}
+          </p>
+        </div>
+        <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">
+          One-hour consultations, Thursdays and Fridays between 12:00 and 16:00 South African
+          time. Slots already taken are shown in grey; we never display who booked them.
+        </p>
+
+        {loadError && (
+          <p className="mt-6 border-l-2 border-[color:var(--destructive)] bg-[color:var(--secondary)] px-4 py-3 text-sm">
+            {loadError}
+          </p>
+        )}
+
+        <div className="mt-8 divide-y divide-[color:var(--rule)] border-y border-[color:var(--rule)]">
+          {loading && !availability ? (
+            <div className="py-10 text-sm text-muted-foreground">Loading available times…</div>
+          ) : (
+            days.map(({ date, slots }) => (
+              <div key={date} className="grid gap-3 py-5 md:grid-cols-12 md:items-center">
+                <p className="md:col-span-4">
+                  <span className="text-sm">{formatDayLabel(date)}</span>
+                </p>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 md:col-span-8">
+                  {slots.map((slot) => (
+                    <SlotButton
+                      key={slot.hour}
+                      date={date}
+                      hour={slot.hour}
+                      status={slot.status}
+                      selected={choice?.date === date && choice?.hour === slot.hour}
+                      onSelect={() => {
+                        setChoice({ date, hour: slot.hour });
+                        setFormError(null);
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+
+      {/* ----------------------------------------------------------- the form */}
+      <div className="lg:col-span-5">
+        <form
+          onSubmit={submit}
+          className="border border-[color:var(--rule)] p-7 lg:sticky lg:top-28 lg:p-8"
+        >
+          <h3 className="font-serif text-2xl">Your details</h3>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {choice
+              ? `${formatDayLabel(choice.date)} · ${formatRange(choice.hour)} SAST`
+              : "Select a time on the left to continue."}
+          </p>
+
+          <div className="mt-6 space-y-4">
+            <Field label="Name" required>
+              <input
+                type="text"
+                required
+                autoComplete="name"
+                value={fields.name}
+                onChange={(event) => setFields((f) => ({ ...f, name: event.target.value }))}
+                className="w-full border border-[color:var(--input)] bg-transparent px-3 py-2.5 text-sm outline-none focus:border-[color:var(--gold)]"
+              />
+            </Field>
+
+            <Field label="Email" required>
+              <input
+                type="email"
+                required
+                autoComplete="email"
+                value={fields.email}
+                onChange={(event) => setFields((f) => ({ ...f, email: event.target.value }))}
+                className="w-full border border-[color:var(--input)] bg-transparent px-3 py-2.5 text-sm outline-none focus:border-[color:var(--gold)]"
+              />
+            </Field>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Company">
+                <input
+                  type="text"
+                  autoComplete="organization"
+                  value={fields.company}
+                  onChange={(event) => setFields((f) => ({ ...f, company: event.target.value }))}
+                  className="w-full border border-[color:var(--input)] bg-transparent px-3 py-2.5 text-sm outline-none focus:border-[color:var(--gold)]"
+                />
+              </Field>
+              <Field label="Telephone">
+                <input
+                  type="tel"
+                  autoComplete="tel"
+                  value={fields.phone}
+                  onChange={(event) => setFields((f) => ({ ...f, phone: event.target.value }))}
+                  className="w-full border border-[color:var(--input)] bg-transparent px-3 py-2.5 text-sm outline-none focus:border-[color:var(--gold)]"
+                />
+              </Field>
+            </div>
+
+            <fieldset>
+              <legend className="label-mono text-muted-foreground">How should we meet?</legend>
+              <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                {FORMATS.map((option) => (
+                  <label
+                    key={option.value}
+                    className={cn(
+                      "cursor-pointer border px-3 py-2.5 transition-colors",
+                      fields.format === option.value
+                        ? "border-[color:var(--gold)] bg-[color:var(--secondary)]"
+                        : "border-[color:var(--input)] hover:border-[color:var(--rule-strong)]",
+                    )}
+                  >
+                    <span className="flex items-center gap-2 text-sm">
+                      <input
+                        type="radio"
+                        name="format"
+                        value={option.value}
+                        checked={fields.format === option.value}
+                        onChange={() => setFields((f) => ({ ...f, format: option.value }))}
+                        className="accent-[color:var(--gold)]"
+                      />
+                      {option.label}
+                    </span>
+                    <span className="mt-1 block text-xs leading-snug text-muted-foreground">
+                      {option.hint}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <Field label="What would you like to discuss?">
+              <textarea
+                rows={3}
+                value={fields.notes}
+                onChange={(event) => setFields((f) => ({ ...f, notes: event.target.value }))}
+                className="w-full border border-[color:var(--input)] bg-transparent px-3 py-2.5 text-sm outline-none focus:border-[color:var(--gold)]"
+              />
+            </Field>
+
+            <label className="flex items-start gap-3 text-xs leading-relaxed text-muted-foreground">
+              <input
+                type="checkbox"
+                required
+                checked={fields.consent}
+                onChange={(event) => setFields((f) => ({ ...f, consent: event.target.checked }))}
+                className="mt-0.5 accent-[color:var(--gold)]"
+              />
+              <span>
+                I agree that Obsidian Labs Software may store these details to arrange and confirm
+                this appointment, as described in the{" "}
+                <a href="/privacy" className="link-underline hover:link-underline-hover">
+                  privacy policy
+                </a>
+                .
+              </span>
+            </label>
+
+            <div aria-hidden className="hidden">
+              <label>
+                Website
+                <input
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={fields.website}
+                  onChange={(event) => setFields((f) => ({ ...f, website: event.target.value }))}
+                />
+              </label>
+            </div>
+          </div>
+
+          {formError && (
+            <p role="alert" className="mt-5 border-l-2 border-[color:var(--destructive)] pl-3 text-sm">
+              {formError}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={submitting || !choice}
+            className="lux-btn mt-6 w-full disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {submitting ? "Booking…" : "Confirm appointment"}
+          </button>
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+            You will receive a confirmation email, and the studio is notified immediately.
+          </p>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+function Field({
+  label,
+  required,
+  children,
+}: {
+  label: string;
+  required?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <label className="block">
+      <span className="label-mono text-muted-foreground">
+        {label}
+        {required ? <span className="text-[color:var(--gold-text)]"> *</span> : null}
+      </span>
+      <span className="mt-1.5 block">{children}</span>
+    </label>
+  );
+}
+
+function SlotButton({
+  date,
+  hour,
+  status,
+  selected,
+  onSelect,
+}: {
+  date: string;
+  hour: number;
+  status: SlotStatus;
+  selected: boolean;
+  onSelect: () => void;
+}) {
+  const booked = status === "booked";
+
+  return (
+    <button
+      type="button"
+      disabled={booked}
+      onClick={onSelect}
+      aria-pressed={selected}
+      aria-label={
+        booked
+          ? `${formatRange(hour)} on ${formatDayLabel(date)} is already booked`
+          : `${formatRange(hour)} on ${formatDayLabel(date)} — available`
+      }
+      className={cn(
+        "border px-2 py-2.5 text-xs transition-colors duration-200",
+        booked &&
+          "cursor-not-allowed border-[color:var(--rule)] bg-[#dcd6c8] text-[#6c6558] line-through",
+        !booked &&
+          !selected &&
+          "border-[color:var(--rule-strong)] bg-[color:var(--card)] text-foreground hover:border-[color:var(--gold)] hover:bg-[color:var(--secondary)]",
+        selected && "border-[color:var(--gold)] bg-[color:var(--gold)] text-[#0b0b0c]",
+      )}
+    >
+      {formatRange(hour)}
+      <span className="mt-1 block text-[0.5625rem] tracking-[0.14em] uppercase">
+        {booked ? "Booked" : selected ? "Selected" : "Available"}
+      </span>
+    </button>
+  );
+}

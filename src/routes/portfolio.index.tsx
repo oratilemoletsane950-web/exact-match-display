@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 
 import { PageHero } from "@/components/site/PageHero";
@@ -353,9 +353,9 @@ function PortfolioIndex() {
                 subscriptions were used.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <a href="/exhibition" className="lux-btn-ghost">
-                  The original six
-                </a>
+                <Link to="/projects" className="lux-btn-ghost">
+                  See our shipped projects
+                </Link>
                 <a href={MAILTO} className="lux-btn">
                   Commission a bespoke template
                 </a>

@@ -9,12 +9,15 @@
  * Canonical origin. Update this single constant if the production domain
  * differs — canonicals, Open Graph URLs, JSON-LD and the sitemap all use it.
  */
-export const SITE_URL = "https://continentalobsidian.netlify.app";
+export const SITE_URL = "https://obsidianlabssoftware.netlify.app";
 
 export const SITE = {
   name: "Obsidian Labs",
+  /** Trading name as it reads on the site, in metadata and in email. */
+  brand: "Obsidian Labs Software",
   legalName: "Continental Obsidian Ltd",
   tagline: "Software, engineered with intent.",
+  positioning: "Engineering ideas into digital reality.",
   city: "Bloemfontein",
   region: "Free State",
   country: "South Africa",
@@ -23,15 +26,15 @@ export const SITE = {
   phoneDisplay: "",
   url: SITE_URL,
   description:
-    "Obsidian Labs is a software development studio in Bloemfontein, South Africa. We design and build websites, mobile applications and business systems for hospitality, property, legal, healthcare, retail and dining businesses.",
+    "Obsidian Labs Software is a software development company in Bloemfontein, South Africa. We build custom websites, web applications, SaaS platforms and business systems for companies across South Africa and internationally.",
 } as const;
 
 export const MAILTO = `mailto:${SITE.email}?subject=Project%20enquiry%20%E2%80%94%20Obsidian%20Labs`;
 
 export const NAV = [
   { label: "Services", href: "/services" },
+  { label: "Projects", href: "/projects" },
   { label: "Industries", href: "/industries" },
-  { label: "Exhibition", href: "/exhibition" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -381,17 +384,17 @@ export const KEYWORDS = {
     "restaurant website design South Africa",
     "table reservation system South Africa",
   ],
-  exhibition: [
-    "website design inspiration South Africa",
-    "luxury website design examples",
-    "hotel website design examples",
-    "restaurant website design examples",
-    "law firm website examples",
-    "clinic website design examples",
-    "fashion ecommerce website examples",
-    "real estate website design examples",
-    "web design portfolio Bloemfontein",
-    "website and app design showcase",
+  projects: [
+    "software development portfolio South Africa",
+    "custom software development company Bloemfontein",
+    "web application development South Africa",
+    "SaaS development South Africa",
+    "research platform development",
+    "database development South Africa",
+    "digital product development studio",
+    "software engineering company South Africa",
+    "book software consultation Bloemfontein",
+    "software developers Free State",
   ],
 } as const;
 
@@ -422,7 +425,11 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: "Which industries do you work with?",
-    a: "Hospitality, real estate, legal, healthcare, retail and dining are our specialist areas, each with a dedicated design language shown in our exhibition. If your business is owner-led and service-driven, the same approach applies.",
+    a: "Hospitality, real estate, legal, healthcare, retail and dining are our specialist areas, each with a dedicated design language shown in our portfolio. If your business is owner-led and service-driven, the same approach applies.",
+  },
+  {
+    q: "Can I book a consultation instead of emailing?",
+    a: "Yes. One-hour consultations are available on Thursdays and Fridays between 12:00 and 16:00 South African time, by telephone or video call. Open slots are shown on the booking page and you receive a confirmation email immediately.",
   },
   {
     q: "How long does a project take?",
@@ -430,7 +437,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: "How do we start a project with Obsidian Labs?",
-    a: "Email us with a short description of the business, what the site or system needs to do, and any deadline you are working towards. We reply with the questions we need answered and a proposed scope.",
+    a: "Book a one-hour consultation on the booking page, or email us with a short description of the business, what the site or system needs to do, and any deadline you are working towards. We reply with the questions we need answered and a proposed scope.",
   },
 ];
 
@@ -441,7 +448,7 @@ export const SERVICE_FAQS: Faq[] = [
   },
   {
     q: "Do you use templates or build from scratch?",
-    a: "We build bespoke interfaces on a design system, so pages stay consistent as the site grows. Our exhibition templates exist to show how we think about a specific industry; a client project starts from your business, not from a template.",
+    a: "We build bespoke interfaces on a design system, so pages stay consistent as the site grows. Our concept portfolio exists to show how we think about a specific industry; a client project starts from your business, not from a template.",
   },
   {
     q: "Can you integrate payments, WhatsApp and courier services?",
@@ -464,14 +471,14 @@ export const SERVICE_FAQS: Faq[] = [
 export const INDUSTRY_FAQS: Faq[] = [
   {
     q: "Can Obsidian Labs Software build for my industry if it is not listed?",
-    a: "Yes. The six industries in our exhibition are where we have the deepest pattern knowledge, but the process — discovery, design system, build, launch — is the same for any owner-led business.",
+    a: "Yes. The six industries on this page are where we have the deepest pattern knowledge, but the process — discovery, design system, build, launch — is the same for any owner-led business.",
   },
   {
-    q: "What is the exhibition on this website?",
-    a: "It is a set of concept templates, one per industry, built by Obsidian Labs Software to demonstrate our design and engineering standard. Each template is a complete, working interface with its own design language, not a stock theme.",
+    q: "What is the portfolio on this website?",
+    a: "Two things. The Selected Projects section shows the five platforms we have actually designed and shipped. The portfolio is a set of 100 industry concept templates, built by Obsidian Labs Software to demonstrate our design and engineering standard.",
   },
   {
-    q: "Will my website look exactly like an exhibition template?",
+    q: "Will my website look exactly like a concept template?",
     a: "No. Templates show capability and design principles; client work starts from your brand, your customers and your content. What carries over is the discipline — consistent type scales, accessible contrast and a clear next action on every page.",
   },
   {

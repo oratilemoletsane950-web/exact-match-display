@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://continentalobsidian.netlify.app/sitemap.xml
+# Server functions and API routes are not content.
+Disallow: /_serverFn/
+Disallow: /api/
+
+Sitemap: https://obsidianlabssoftware.netlify.app/sitemap.xml

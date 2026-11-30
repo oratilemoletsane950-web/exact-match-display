@@ -27,7 +27,7 @@ function PrivacyPage() {
     <LegalPage
       eyebrow="Legal"
       title="Privacy Policy"
-      updated="21 November 2026"
+      updated="30 November 2026"
       intro={`This policy explains how ${SITE.legalName}, trading as ${SITE.name}, handles personal information collected through this website and through enquiries, in line with the Protection of Personal Information Act 4 of 2013 (POPIA).`}
       sections={[
         {
@@ -44,12 +44,22 @@ function PrivacyPage() {
             "Correspondence: emails and messages exchanged with us, including attachments you choose to send.",
             "Technical information: standard server logs such as IP address, browser type, referring page and the pages requested, generated when you visit this website.",
             "Contract information: where you become a client, billing details and project records needed to deliver and invoice the work.",
+            "Appointment details: the name, email address, company, telephone number, chosen consultation format and notes you supply when booking a consultation, together with the time slot you selected.",
+          ],
+        },
+        {
+          heading: "Appointment bookings",
+          paragraphs: [
+            "Consultations are one hour, by telephone or video call, on Thursdays and Fridays between 12:00 and 16:00 South African time. When you book, we store the details above against that slot so the appointment can be confirmed and honoured.",
+            "The booking calendar shows which times are taken, but never who booked them. Your name, contact details and notes are visible only to the studio.",
+            "Booking confirmation and notification emails are sent through a transactional email provider acting as our operator. If you need to move or cancel an appointment, reply to the confirmation email or write to the address below.",
           ],
         },
         {
           heading: "What we do not collect here",
           paragraphs: [
-            "This website has no user accounts and no payment processing. We do not collect card details through this website, and we do not use advertising or cross-site tracking cookies.",
+            "This website has no public user accounts and no payment processing. We do not collect card details through this website, and we do not use advertising or cross-site tracking cookies.",
+            "The projects linked from our Selected Projects section are separate websites with their own privacy notices. If you create an account on one of them, that platform — not this site — is responsible for the information you provide there.",
             "Please do not send confidential documents, identity numbers, medical information or other special personal information in a first email. We will arrange an appropriate channel where a project requires it.",
           ],
         },
@@ -72,8 +82,9 @@ function PrivacyPage() {
         {
           heading: "Cookies and analytics",
           paragraphs: [
-            "This website does not set advertising cookies. It may use strictly necessary technical storage required for the site to function and to remember interface preferences.",
-            "If we add analytics in future, this policy will be updated before that processing begins and any consent required by law will be requested.",
+            "This website does not set advertising cookies and does not run cross-site tracking. It uses only strictly necessary technical storage required for the site to function and to remember interface preferences.",
+            "When an analytics measurement ID is configured, we use Google Analytics 4 to understand which pages and services are useful, with IP anonymisation enabled. Analytics is not used to identify individuals, and no advertising or remarketing features are enabled. If you prefer not to be measured, a browser tracking-protection setting or content blocker will prevent the tag from loading.",
+            "Where South African law requires consent for a particular form of processing, we will request it before that processing begins.",
           ],
         },
         {
@@ -93,6 +104,7 @@ function PrivacyPage() {
           heading: "How long we keep it",
           paragraphs: [
             "Enquiry correspondence is kept for up to three years after the last contact, unless it becomes part of a client relationship. Contract and financial records are kept for at least five years as required by tax and company law. Website server logs are kept for a short operational period.",
+            "Appointment records are kept for twelve months after the consultation, so that a follow-up conversation has context, and are then deleted.",
             "When information is no longer needed, it is deleted or de-identified.",
           ],
         },

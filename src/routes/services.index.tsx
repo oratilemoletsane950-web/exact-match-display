@@ -4,13 +4,14 @@ import { PageHero } from "@/components/site/PageHero";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { GoldRule, Reveal, ScrollProgress, Section } from "@/components/site/primitives";
+import { SERVICE_PAGES } from "@/lib/service-pages";
 import { absoluteUrl, MAILTO, SERVICE_FAQS, SERVICES, SITE } from "@/lib/site";
 
 const TITLE = "Website, App & System Development | Obsidian Labs Software";
 const DESCRIPTION =
   "Custom website design, mobile app development and business systems from Obsidian Labs Software in Bloemfontein — e-commerce, booking engines, CRM, inventory and integrations with South African payment and courier services.";
 
-export const Route = createFileRoute("/services")({
+export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
       { title: TITLE },
@@ -110,6 +111,32 @@ function ServicesPage() {
             { label: "Typical platform", value: "8–16 weeks" },
           ]}
         />
+
+        <Section index="00" label="Disciplines" tone="stone">
+          <Reveal>
+            <h2 className="display-md max-w-[24ch]">Six ways we build, each with its own page.</h2>
+            <p className="mt-5 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">
+              Detailed scope, deliverables and questions for each discipline — written for the people
+              who will actually commission the work.
+            </p>
+          </Reveal>
+          <div className="mt-10 grid gap-px bg-[color:var(--rule)] sm:grid-cols-2 lg:grid-cols-3">
+            {SERVICE_PAGES.map((page) => (
+              <Link
+                key={page.slug}
+                to="/services/$slug"
+                params={{ slug: page.slug }}
+                className="group bg-[color:var(--background)] p-6 transition-colors hover:bg-[color:var(--card)]"
+              >
+                <p className="label-mono text-[color:var(--gold-text)]">{page.name}</p>
+                <p className="mt-3 font-serif text-xl leading-snug transition-colors group-hover:text-[color:var(--gold-text)]">
+                  {page.title}
+                </p>
+                <span className="label-mono mt-4 inline-block text-muted-foreground">Read more →</span>
+              </Link>
+            ))}
+          </div>
+        </Section>
 
         {SERVICES.map((service, index) => (
           <Section
@@ -257,10 +284,10 @@ function ServicesPage() {
                 Email the studio
               </a>
               <Link
-                to="/exhibition"
+                to="/projects"
                 className="label-mono link-underline hover:link-underline-hover text-[#f6f2e9]/70"
               >
-                See the exhibition first →
+                See our shipped projects →
               </Link>
             </Reveal>
           </div>

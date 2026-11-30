@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { Hero } from "@/components/site/Hero";
+import { ProjectShowcase } from "@/components/site/ProjectShowcase";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { LogoMark } from "@/components/site/Logo";
@@ -13,15 +14,20 @@ import {
   Section,
   Stat,
 } from "@/components/site/primitives";
-import { absoluteUrl, HOME_FAQS, INDUSTRIES, KEYWORDS, MAILTO, SERVICES, SITE } from "@/lib/site";
+import { PROJECTS } from "@/lib/projects";
+import {
+  absoluteUrl,
+  HOME_FAQS,
+  INDUSTRIES,
+  KEYWORDS,
+  MAILTO,
+  SERVICES,
+  SITE,
+} from "@/lib/site";
 
-const TITLE = "Obsidian Labs Software | Software Development in Bloemfontein";
+const TITLE = "Software Development Bloemfontein | Obsidian Labs Software";
 const DESCRIPTION =
-  "Obsidian Labs Software is a software development company in Bloemfontein, South Africa. We design and build websites, mobile apps and business systems for hospitality, property, legal, healthcare, retail and dining businesses.";
-
-const FEATURED = INDUSTRIES.filter((i) =>
-  ["hospitality", "real-estate", "dining"].includes(i.slug),
-);
+  "Obsidian Labs Software builds custom websites, web applications, SaaS platforms and business systems in Bloemfontein, South Africa. Book a consultation.";
 
 const APPROACH = [
   {
@@ -66,10 +72,10 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
-      { name: "keywords", content: KEYWORDS.home.join(", ") },
+                        { name: "keywords", content: [...KEYWORDS.home, ...KEYWORDS.projects].join(", ") },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: SITE.name },
+      { property: "og:site_name", content: SITE.brand },
       { property: "og:locale", content: "en_ZA" },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
@@ -91,10 +97,10 @@ export const Route = createFileRoute("/")({
             {
               "@type": ["Organization", "LocalBusiness"],
               "@id": `${SITE.url}/#organization`,
-              name: SITE.name,
+              name: SITE.brand,
               legalName: SITE.legalName,
-              alternateName: "Obsidian Labs Software",
-              slogan: SITE.tagline,
+              alternateName: [SITE.name, "Obsidian Labs Software Studio"],
+              slogan: SITE.positioning,
               logo: {
                 "@type": "ImageObject",
                 url: absoluteUrl("/apple-touch-icon.png"),
@@ -124,7 +130,16 @@ export const Route = createFileRoute("/")({
                 { "@type": "AdministrativeArea", name: "Free State" },
                 { "@type": "Country", name: "South Africa" },
               ],
-              knowsAbout: INDUSTRIES.map((i) => `${i.name} software`),
+              knowsAbout: [
+                "Software development",
+                "Custom software development",
+                "Website development",
+                "Web application development",
+                "SaaS product development",
+                "Database and information systems",
+                "Business automation",
+                ...INDUSTRIES.map((i) => `${i.name} software`),
+              ],
               makesOffer: SERVICES.map((s) => ({
                 "@type": "Offer",
                 itemOffered: { "@type": "Service", name: s.title, description: s.short },
@@ -134,9 +149,25 @@ export const Route = createFileRoute("/")({
               "@type": "WebSite",
               "@id": `${SITE.url}/#website`,
               url: SITE.url,
-              name: `${SITE.name} Software`,
+              name: SITE.brand,
+              alternateName: SITE.name,
+              description: SITE.description,
               inLanguage: "en-ZA",
               publisher: { "@id": `${SITE.url}/#organization` },
+            },
+            {
+              "@type": "ItemList",
+              name: "Selected projects by Obsidian Labs Software",
+              itemListElement: PROJECTS.map((project, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                item: {
+                  "@type": "WebSite",
+                  name: project.name,
+                  url: project.url,
+                  description: project.description,
+                },
+              })),
             },
             {
               "@type": "Service",
@@ -203,16 +234,17 @@ function HomePage() {
                 your logo dropped into it — and why it keeps working after launch.
               </p>
               <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                Six industries, three disciplines, one city. Everything we show in the exhibition is
-                designed and built by us.
+                Six industries, three disciplines, one city. The five platforms in our Selected
+                Projects and the 100 concept templates in our portfolio are all designed and built
+                by us.
               </p>
             </Reveal>
           </div>
 
           <Reveal className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <Stat value="05" label="Live products shipped" />
             <Stat value="06" label="Industries with a design language" />
             <Stat value="03" label="Disciplines — web, app, systems" />
-            <Stat value="01" label="Studio — Bloemfontein" />
             <Stat value="100%" label="Bespoke interface design" />
           </Reveal>
         </Section>
@@ -280,8 +312,8 @@ function HomePage() {
           <Reveal className="mt-6 max-w-[60ch]">
             <p className="text-sm leading-relaxed text-muted-foreground">
               A hotel guest, a property seller, a patient and a diner are not persuaded by the same
-              page. Each industry below has its own template in our exhibition, built around the way
-              that customer actually decides.
+              page. Each industry below has a dedicated design language and concept templates in our
+              portfolio, built around the way that customer actually decides.
             </p>
           </Reveal>
 
@@ -294,8 +326,8 @@ function HomePage() {
                 className="group rule-top last:border-b last:border-[color:var(--rule)]"
               >
                 <Link
-                  to="/exhibition/$slug"
-                  params={{ slug: industry.slug }}
+                  to="/industries"
+                  hash={industry.slug}
                   className="grid items-baseline gap-3 py-7 md:grid-cols-12 md:gap-6"
                 >
                   <span className="label-mono text-[color:var(--gold-text)] md:col-span-1">
@@ -323,60 +355,7 @@ function HomePage() {
         </Section>
 
         {/* ------------------------------------------------------ selected work */}
-        <Section index="04" label="Exhibition" tone="dark">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <Reveal>
-              <h2 className="display-lg max-w-[20ch] text-[#f6f2e9]">
-                Capability, shown rather than claimed.
-              </h2>
-            </Reveal>
-            <Reveal delay={100}>
-              <Link
-                to="/exhibition"
-                className="label-mono link-underline hover:link-underline-hover text-[#c9ab77]"
-              >
-                Open the full exhibition →
-              </Link>
-            </Reveal>
-          </div>
-
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
-            {FEATURED.map((industry, i) => (
-              <Reveal key={industry.slug} delay={i * 90}>
-                <Link
-                  to="/exhibition/$slug"
-                  params={{ slug: industry.slug }}
-                  className="group block"
-                >
-                  <div className="relative overflow-hidden">
-                    <img
-                      src={
-                        industry.slug === "hospitality"
-                          ? "/images/hotel-suite.jpg"
-                          : industry.slug === "real-estate"
-                            ? "/images/estate.jpg"
-                            : "/images/dining.jpg"
-                      }
-                      alt={`${industry.demoBrand} — ${industry.demoKind} template by Obsidian Labs`}
-                      className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                      loading="lazy"
-                    />
-                    <span className="label-mono absolute top-4 left-4 bg-[#0b0b0c]/70 px-3 py-2 text-[#f6f2e9] backdrop-blur-sm">
-                      Concept template
-                    </span>
-                  </div>
-                  <div className="mt-5 flex items-baseline justify-between gap-4">
-                    <div>
-                      <h3 className="font-serif text-2xl text-[#f6f2e9]">{industry.demoBrand}</h3>
-                      <p className="mt-1 text-sm text-muted-foreground">{industry.demoKind}</p>
-                    </div>
-                    <span className="label-mono text-[#c9ab77]">{industry.name}</span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </Section>
+        <ProjectShowcase />
 
         {/* ----------------------------------------------------------- approach */}
         <Section index="05" label="Approach">
@@ -490,8 +469,14 @@ function HomePage() {
                 Tell us about the business, what the site or system has to do, and when it has to be
                 live. We reply with the questions we need answered and a proposed scope.
               </p>
-              <a href={MAILTO} className="lux-btn mt-8 self-start">
-                Email the studio
+              <Link to="/book" className="lux-btn mt-8 self-start">
+                Book a consultation
+              </Link>
+              <a
+                href={MAILTO}
+                className="label-mono link-underline hover:link-underline-hover mt-5 text-[#f6f2e9]/70"
+              >
+                Or email the studio
               </a>
               <p className="label-mono mt-6 text-muted-foreground">
                 {SITE.city} · {SITE.region} · {SITE.country}

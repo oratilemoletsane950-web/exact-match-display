@@ -3,13 +3,13 @@ import { motion } from "motion/react";
 
 import { LogoMark } from "@/components/site/Logo";
 import { Parallax } from "@/components/site/primitives";
-import { MAILTO } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
 const CREDENTIALS = [
   { label: "Studio", value: "Bloemfontein, ZA" },
-  { label: "Disciplines", value: "Web · Apps · Systems" },
-  { label: "Focus", value: "Owner-led business" },
-  { label: "Engagement", value: "Fixed scope" },
+  { label: "Disciplines", value: "Web · Apps · SaaS · Systems" },
+  { label: "Shipped", value: "05 live products" },
+  { label: "Engagement", value: "Fixed scope · Remote" },
 ];
 
 export function Hero() {
@@ -52,7 +52,9 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.08, ease: "easeOut" }}
             className="display-xl mt-7 max-w-[16ch] text-[#f6f2e9]"
           >
-            Software, engineered with intent.
+            Software development,
+            <br />
+            engineered with intent.
           </motion.h1>
 
           <motion.p
@@ -61,9 +63,9 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.16, ease: "easeOut" }}
             className="body-lead mt-8 max-w-[52ch] text-[#f6f2e9]/75"
           >
-            We design and build websites, applications and business systems for companies that care
-            how they are represented. Every interface is drawn for one industry, one audience and
-            one commercial purpose — then built to last.
+            Engineering ideas into digital reality. Obsidian Labs Software is a software development
+            company in {SITE.city}, South Africa — we design and build websites, web applications,
+            SaaS platforms and business systems for companies that care how they are represented.
           </motion.p>
 
           <motion.div
@@ -72,14 +74,14 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.24, ease: "easeOut" }}
             className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4"
           >
-            <a href={MAILTO} className="lux-btn">
-              Start a project
-            </a>
+            <Link to="/book" className="lux-btn">
+              Book a consultation
+            </Link>
             <Link
-              to="/exhibition"
+              to="/projects"
               className="label-mono link-underline hover:link-underline-hover text-[#f6f2e9]/80 hover:text-[#f6f2e9]"
             >
-              View the exhibition →
+              See our work →
             </Link>
           </motion.div>
         </div>

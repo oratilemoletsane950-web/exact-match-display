@@ -11,15 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BookRouteImport } from './routes/book'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as LegalNoticeRouteImport } from './routes/legal-notice'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as ExhibitionIndexRouteImport } from './routes/exhibition.index'
-import { Route as ExhibitionSlugRouteImport } from './routes/exhibition.$slug'
 import { Route as PortfolioIndexRouteImport } from './routes/portfolio.index'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as PortfolioGroupIndexRouteImport } from './routes/portfolio.$group.index'
 import { Route as PortfolioGroupSlugRouteImport } from './routes/portfolio.$group.$slug'
 
@@ -31,6 +32,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookRoute = BookRouteImport.update({
+  id: '/book',
+  path: '/book',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -53,9 +59,9 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -63,19 +69,19 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ExhibitionIndexRoute = ExhibitionIndexRouteImport.update({
-  id: '/exhibition/',
-  path: '/exhibition/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExhibitionSlugRoute = ExhibitionSlugRouteImport.update({
-  id: '/exhibition/$slug',
-  path: '/exhibition/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PortfolioIndexRoute = PortfolioIndexRouteImport.update({
   id: '/portfolio/',
   path: '/portfolio/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioGroupIndexRoute = PortfolioGroupIndexRouteImport.update({
@@ -92,30 +98,32 @@ const PortfolioGroupSlugRoute = PortfolioGroupSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/book': typeof BookRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
   '/legal-notice': typeof LegalNoticeRoute
   '/privacy': typeof PrivacyRoute
-  '/services': typeof ServicesRoute
+  '/projects': typeof ProjectsRoute
   '/terms': typeof TermsRoute
-  '/exhibition/$slug': typeof ExhibitionSlugRoute
-  '/exhibition/': typeof ExhibitionIndexRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/portfolio/': typeof PortfolioIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/portfolio/$group/$slug': typeof PortfolioGroupSlugRoute
   '/portfolio/$group/': typeof PortfolioGroupIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/book': typeof BookRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
   '/legal-notice': typeof LegalNoticeRoute
   '/privacy': typeof PrivacyRoute
-  '/services': typeof ServicesRoute
+  '/projects': typeof ProjectsRoute
   '/terms': typeof TermsRoute
-  '/exhibition/$slug': typeof ExhibitionSlugRoute
-  '/exhibition': typeof ExhibitionIndexRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/portfolio': typeof PortfolioIndexRoute
+  '/services': typeof ServicesIndexRoute
   '/portfolio/$group/$slug': typeof PortfolioGroupSlugRoute
   '/portfolio/$group': typeof PortfolioGroupIndexRoute
 }
@@ -123,15 +131,16 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/book': typeof BookRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
   '/legal-notice': typeof LegalNoticeRoute
   '/privacy': typeof PrivacyRoute
-  '/services': typeof ServicesRoute
+  '/projects': typeof ProjectsRoute
   '/terms': typeof TermsRoute
-  '/exhibition/$slug': typeof ExhibitionSlugRoute
-  '/exhibition/': typeof ExhibitionIndexRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/portfolio/': typeof PortfolioIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/portfolio/$group/$slug': typeof PortfolioGroupSlugRoute
   '/portfolio/$group/': typeof PortfolioGroupIndexRoute
 }
@@ -140,45 +149,48 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/book'
     | '/contact'
     | '/industries'
     | '/legal-notice'
     | '/privacy'
-    | '/services'
+    | '/projects'
     | '/terms'
-    | '/exhibition/$slug'
-    | '/exhibition/'
+    | '/services/$slug'
     | '/portfolio/'
+    | '/services/'
     | '/portfolio/$group/$slug'
     | '/portfolio/$group/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/book'
     | '/contact'
     | '/industries'
     | '/legal-notice'
     | '/privacy'
-    | '/services'
+    | '/projects'
     | '/terms'
-    | '/exhibition/$slug'
-    | '/exhibition'
+    | '/services/$slug'
     | '/portfolio'
+    | '/services'
     | '/portfolio/$group/$slug'
     | '/portfolio/$group'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/book'
     | '/contact'
     | '/industries'
     | '/legal-notice'
     | '/privacy'
-    | '/services'
+    | '/projects'
     | '/terms'
-    | '/exhibition/$slug'
-    | '/exhibition/'
+    | '/services/$slug'
     | '/portfolio/'
+    | '/services/'
     | '/portfolio/$group/$slug'
     | '/portfolio/$group/'
   fileRoutesById: FileRoutesById
@@ -186,15 +198,16 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BookRoute: typeof BookRoute
   ContactRoute: typeof ContactRoute
   IndustriesRoute: typeof IndustriesRoute
   LegalNoticeRoute: typeof LegalNoticeRoute
   PrivacyRoute: typeof PrivacyRoute
-  ServicesRoute: typeof ServicesRoute
+  ProjectsRoute: typeof ProjectsRoute
   TermsRoute: typeof TermsRoute
-  ExhibitionSlugRoute: typeof ExhibitionSlugRoute
-  ExhibitionIndexRoute: typeof ExhibitionIndexRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
   PortfolioIndexRoute: typeof PortfolioIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
   PortfolioGroupSlugRoute: typeof PortfolioGroupSlugRoute
   PortfolioGroupIndexRoute: typeof PortfolioGroupIndexRoute
 }
@@ -213,6 +226,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book': {
+      id: '/book'
+      path: '/book'
+      fullPath: '/book'
+      preLoaderRoute: typeof BookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -243,11 +263,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -257,25 +277,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/exhibition/': {
-      id: '/exhibition/'
-      path: '/exhibition'
-      fullPath: '/exhibition/'
-      preLoaderRoute: typeof ExhibitionIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/exhibition/$slug': {
-      id: '/exhibition/$slug'
-      path: '/exhibition/$slug'
-      fullPath: '/exhibition/$slug'
-      preLoaderRoute: typeof ExhibitionSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/portfolio/': {
       id: '/portfolio/'
       path: '/portfolio'
       fullPath: '/portfolio/'
       preLoaderRoute: typeof PortfolioIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio/$group/': {
@@ -298,15 +318,16 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BookRoute: BookRoute,
   ContactRoute: ContactRoute,
   IndustriesRoute: IndustriesRoute,
   LegalNoticeRoute: LegalNoticeRoute,
   PrivacyRoute: PrivacyRoute,
-  ServicesRoute: ServicesRoute,
+  ProjectsRoute: ProjectsRoute,
   TermsRoute: TermsRoute,
-  ExhibitionSlugRoute: ExhibitionSlugRoute,
-  ExhibitionIndexRoute: ExhibitionIndexRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
   PortfolioIndexRoute: PortfolioIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
   PortfolioGroupSlugRoute: PortfolioGroupSlugRoute,
   PortfolioGroupIndexRoute: PortfolioGroupIndexRoute,
 }

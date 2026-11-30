@@ -2,7 +2,10 @@ import { Link } from "@tanstack/react-router";
 
 import { Logo } from "@/components/site/Logo";
 import { GoldRule } from "@/components/site/primitives";
-import { INDUSTRIES, legalLinks, MAILTO, NAV, SERVICES, SITE } from "@/lib/site";
+import { track } from "@/lib/analytics";
+import { PROJECTS } from "@/lib/projects";
+import { SERVICE_PAGES } from "@/lib/service-pages";
+import { legalLinks, MAILTO, NAV, SITE } from "@/lib/site";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -12,13 +15,13 @@ export function SiteFooter() {
       <div className="shell pt-20 pb-10">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link to="/" aria-label="Obsidian Labs — home" className="inline-block">
+            <Link to="/" aria-label="Obsidian Labs Software — home" className="inline-block">
               <Logo tone="light" />
             </Link>
             <p className="mt-7 max-w-[34ch] text-sm leading-relaxed text-muted-foreground">
-              Obsidian Labs Software — a software development studio in {SITE.city}, building
-              websites, applications and business systems for owner-led companies across South
-              Africa.
+              {SITE.brand} — a software engineering and digital product studio in {SITE.city},
+              building websites, web applications, SaaS platforms and business systems for companies
+              across South Africa and internationally.
             </p>
             <a
               href={MAILTO}
@@ -29,19 +32,26 @@ export function SiteFooter() {
             <p className="label-mono mt-4 text-muted-foreground">
               {SITE.city}, {SITE.region}, {SITE.country}
             </p>
+            <Link
+              to="/book"
+              onClick={() => track("start_project_click", { source: "footer" })}
+              className="label-mono mt-5 inline-flex border border-[#c9ab77]/60 px-4 py-3 text-[#c9ab77] transition-colors hover:border-[#c9ab77] hover:bg-[#c9ab77] hover:text-[#0b0b0c]"
+            >
+              Book a consultation
+            </Link>
           </div>
 
-          <nav aria-label="Services" className="lg:col-span-2">
+          <nav aria-label="Services" className="lg:col-span-3">
             <p className="label-mono text-[#c9ab77]">Services</p>
             <ul className="mt-5 space-y-3">
-              {SERVICES.map((service) => (
+              {SERVICE_PAGES.map((service) => (
                 <li key={service.slug}>
                   <Link
-                    to="/services"
-                    hash={service.slug}
+                    to="/services/$slug"
+                    params={{ slug: service.slug }}
                     className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    {service.title}
+                    {service.name}
                   </Link>
                 </li>
               ))}
@@ -56,24 +66,39 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Exhibition" className="lg:col-span-3">
-            <p className="label-mono text-[#c9ab77]">Exhibition</p>
+          <nav aria-label="Selected projects" className="lg:col-span-3">
+            <p className="label-mono text-[#c9ab77]">Selected projects</p>
             <ul className="mt-5 space-y-3">
-              {INDUSTRIES.map((industry) => (
-                <li key={industry.slug}>
-                  <Link
-                    to="/exhibition/$slug"
-                    params={{ slug: industry.slug }}
+              {PROJECTS.map((project) => (
+                <li key={project.slug}>
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      track("project_website_click", {
+                        project: project.slug,
+                        source: "footer",
+                      })
+                    }
                     className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    {industry.demoBrand}
-                  </Link>
+                    {project.name}
+                  </a>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/projects"
+                  className="text-sm text-[#c9ab77] transition-colors hover:text-foreground"
+                >
+                  All projects →
+                </Link>
+              </li>
             </ul>
           </nav>
 
-          <nav aria-label="Company" className="lg:col-span-3">
+          <nav aria-label="Company" className="lg:col-span-2">
             <p className="label-mono text-[#c9ab77]">Company</p>
             <ul className="mt-5 space-y-3">
               {NAV.map((item) => (
@@ -107,13 +132,15 @@ export function SiteFooter() {
             © {year} {SITE.legalName}. All rights reserved.
           </p>
           <p className="label-mono text-muted-foreground">
-            {SITE.name} Software · {SITE.city} · {SITE.countryCode}
+            {SITE.brand} · {SITE.city} · {SITE.countryCode}
           </p>
         </div>
         <p className="mt-6 max-w-4xl text-xs leading-relaxed text-muted-foreground">
-          All exhibition templates are original concept designs produced by {SITE.name} Software to
-          demonstrate design and engineering capability. Brand names, imagery and content shown in
-          the exhibition are illustrative and do not represent real businesses.
+          Selected projects link to working products designed and developed by {SITE.brand}. The
+          portfolio under /portfolio presents original concept templates: the businesses, brand
+          names, imagery and content shown inside those templates are illustrative and do not
+          represent real clients. Consultations are one hour, by telephone or video call, on
+          Thursdays and Fridays between 12:00 and 16:00 SAST.
         </p>
       </div>
     </footer>

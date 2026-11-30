@@ -155,6 +155,9 @@ function ContactPage() {
                 <a href={MAILTO} className="lux-btn mt-8 w-full">
                   Write the email
                 </a>
+                <Link to="/book" className="lux-btn-ghost mt-3 w-full">
+                  Or book a one-hour call
+                </Link>
                 <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
                   Please do not send confidential documents in a first email. We will arrange a
                   secure channel and an NDA where needed.
@@ -194,8 +197,11 @@ function ContactPage() {
             <Link to="/services" className="lux-btn-ghost">
               Services
             </Link>
-            <Link to="/exhibition" className="lux-btn-ghost">
-              Exhibition
+            <Link to="/projects" className="lux-btn-ghost">
+              Our work
+            </Link>
+            <Link to="/book" className="lux-btn-ghost">
+              Book a consultation
             </Link>
             <a
               href={MAILTO}

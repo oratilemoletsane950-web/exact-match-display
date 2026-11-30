@@ -47,7 +47,7 @@ export const Route = createFileRoute("/industries")({
               hasPart: INDUSTRIES.map((industry) => ({
                 "@type": "WebPage",
                 name: `${industry.name} software`,
-                url: absoluteUrl(`/exhibition/${industry.slug}`),
+                url: absoluteUrl(`/industries#${industry.slug}`),
               })),
             },
             {
@@ -82,7 +82,7 @@ function IndustriesPage() {
               Six ways of persuading.
             </>
           }
-          lead="A guest, a seller, a patient and a diner decide differently. We build for the decision each customer actually makes — and show it in a working template for every industry we serve."
+          lead="A guest, a seller, a patient and a diner decide differently. We build for the decision each customer actually makes — and show it in a dedicated design language and concept templates for every industry we serve."
           meta={[
             {
               label: "Specialist depth",
@@ -141,7 +141,7 @@ function IndustriesPage() {
 
               <Reveal delay={100} className="lg:col-span-5">
                 <div className="border border-[color:var(--rule)] p-7 lg:sticky lg:top-28">
-                  <p className="label-mono text-muted-foreground">Exhibition template</p>
+                  <p className="label-mono text-muted-foreground">Design direction</p>
                   <h3 className="mt-4 font-serif text-3xl">{industry.demoBrand}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{industry.demoKind}</p>
                   <p className="mt-5 text-sm leading-relaxed">“{industry.demoLine}”</p>
@@ -164,12 +164,14 @@ function IndustriesPage() {
                       </dd>
                     </div>
                   </dl>
+                  <Link to="/portfolio" className="lux-btn-ghost mt-7 w-full">
+                    See concept templates
+                  </Link>
                   <Link
-                    to="/exhibition/$slug"
-                    params={{ slug: industry.slug }}
-                    className="lux-btn-ghost mt-7 w-full"
+                    to="/projects"
+                    className="label-mono link-underline hover:link-underline-hover mt-5 inline-block text-[color:var(--gold-text)]"
                   >
-                    Open the template
+                    See shipped projects →
                   </Link>
                 </div>
               </Reveal>

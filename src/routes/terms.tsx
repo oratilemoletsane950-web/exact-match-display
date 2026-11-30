@@ -5,7 +5,7 @@ import { absoluteUrl, SITE } from "@/lib/site";
 
 const TITLE = "Terms of Service | Obsidian Labs Software";
 const DESCRIPTION =
-  "The terms governing use of the Obsidian Labs Software website, intellectual property, exhibition concepts, liability and governing law.";
+  "The terms governing use of the Obsidian Labs Software website, intellectual property, concept portfolio, consultation bookings, liability and governing law.";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
@@ -56,7 +56,7 @@ function TermsPage() {
         {
           heading: "Intellectual property",
           paragraphs: [
-            `The design of this website, its text, layouts, code, graphics, logo and the exhibition templates are owned by ${SITE.legalName} or licensed to it, and are protected by South African and international intellectual property law.`,
+            `The design of this website, its text, layouts, code, graphics, logo and the concept portfolio templates are owned by ${SITE.legalName} or licensed to it, and are protected by South African and international intellectual property law.`,
             `The ${SITE.name} name, logo and the hexagonal mark are our trade marks. Nothing on this website grants you a licence to use them.`,
             "Third-party libraries and fonts used on this website remain the property of their respective owners and are used under their licences.",
           ],
@@ -64,7 +64,7 @@ function TermsPage() {
         {
           heading: "Exhibition concepts",
           paragraphs: [
-            "The exhibition section presents original concept designs produced by us to demonstrate design and engineering capability. The businesses, brand names, people, prices, addresses, menus and contact details shown in those templates are fictitious and illustrative.",
+            "The portfolio section presents original concept designs produced by us to demonstrate design and engineering capability. The businesses, brand names, people, prices, addresses, menus and contact details shown in those templates are fictitious and illustrative.",
             "Those concepts do not represent real businesses, do not indicate any endorsement, partnership or client relationship, and must not be relied on as real offers, prices or availability. Any forms shown in a template are demonstrations and submit nothing.",
           ],
         },
