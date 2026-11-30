@@ -169,7 +169,7 @@ export function BookingWidget() {
         <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
           {confirmation.emailDelivered
             ? `A confirmation email is on its way to ${confirmation.email}. `
-            : `The studio has been notified. If you do not receive a confirmation email at ${confirmation.email} within a day, email continentalobsidian@gmail.com. `}
+            : `Your appointment is recorded. If you do not receive a confirmation email at ${confirmation.email} within a day, email continentalobsidian@gmail.com. `}
           {confirmation.format === "video"
             ? "We will send the video call link before the appointment."
             : "We will call the number you supplied at the booked time."}

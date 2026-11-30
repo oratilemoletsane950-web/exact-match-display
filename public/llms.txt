@@ -27,7 +27,7 @@ Consultations: one hour, Thursdays and Fridays, 12:00–16:00 SAST, by telephone
 - [Sportivora](https://sportivora.netlify.app/): interconnected sports encyclopedia — disciplines, competitions, governance, records and explainers
 - [Obsidian Atlas](https://obsidian-atlas.netlify.app/): universal product discovery and comparison across participating retailers
 - [Econaxis](https://econaxis.netlify.app/): independent global financial intelligence and education reference
-- [Software Development Society](https://agent-6b0cede4ad95--software-development-society.netlify.app/): members-only programming education community
+- [Software Development Society](https://software-development-society.netlify.app/): programming education community for students and aspiring developers
 
 ## Notes
 - Selected projects are real, publicly reachable products built by the studio.

@@ -1,21 +1,29 @@
 /**
  * Transactional email for consultation bookings.
  *
- * Sending happens through Resend's HTTPS API, which works from any serverless
- * runtime (Netlify functions included) without an SMTP server or native
- * dependency. Configure it in the Netlify environment:
+ * Two transports are supported, configured in the Netlify environment:
  *
- *   RESEND_API_KEY        — API key from resend.com
- *   BOOKING_FROM_EMAIL    — verified sender, e.g.
- *                           "Obsidian Labs Software <bookings@yourdomain.co.za>"
- *   BOOKING_NOTIFY_EMAIL  — where booking requests are delivered
- *                           (defaults to SITE.email)
+ * 1. SMTP (preferred — sends from the studio's own Gmail address, so no domain
+ *    purchase or DNS verification is needed):
+ *      SMTP_USER   — continentalobsidian@gmail.com
+ *      SMTP_PASS   — a Google app password for that account
+ *      SMTP_HOST   — optional, defaults to smtp.gmail.com
+ *      SMTP_PORT   — optional, defaults to 465 (implicit TLS)
+ *
+ * 2. Resend's HTTPS API, used when SMTP is not configured:
+ *      RESEND_API_KEY — API key from resend.com
+ *      BOOKING_FROM_EMAIL — a sender on a domain verified in Resend
+ *
+ * Optional for both:
+ *      BOOKING_NOTIFY_EMAIL — where booking requests are delivered
+ *                             (defaults to SITE.email)
  *
  * Reply-To on every message is the studio inbox, so replying to a confirmation
  * reaches the same address a client would email directly.
  *
- * If no key is configured the booking is still recorded and the visitor is told
- * that the studio will confirm by email — nothing is fabricated.
+ * If neither transport is configured the booking is still recorded and the
+ * visitor is told to expect the studio to confirm by email — nothing is
+ * fabricated.
  */
 
 import { CONSULTATION, formatDayLabel, formatRange } from "./booking";
@@ -35,11 +43,24 @@ export type BookingDetails = {
 
 const ENDPOINT = "https://api.resend.com/emails";
 
+type Message = {
+  to: string;
+  replyTo: string;
+  subject: string;
+  text: string;
+  html: string;
+};
+
 function fromAddress() {
-  return (
-    process.env["BOOKING_FROM_EMAIL"] ??
-    "Obsidian Labs Software <bookings@obsidianlabssoftware.co.za>"
-  );
+  const configured = process.env["BOOKING_FROM_EMAIL"];
+  if (configured) return configured;
+
+  // Gmail only accepts a From address it can send as: the authenticated
+  // account itself, or an alias verified on that account.
+  const smtpUser = process.env["SMTP_USER"];
+  if (smtpUser) return `Obsidian Labs Software <${smtpUser}>`;
+
+  return "Obsidian Labs Software <bookings@obsidianlabssoftware.co.za>";
 }
 
 function notifyAddress() {
@@ -136,12 +157,67 @@ function clientEmail(booking: BookingDetails) {
   );
 }
 
-async function send(payload: Record<string, unknown>): Promise<boolean> {
-  const key = process.env["RESEND_API_KEY"];
-  if (!key) {
-    console.warn("[booking] RESEND_API_KEY is not set — booking stored, emails not sent.");
-    return false;
+type SmtpSettings = {
+  host: string;
+  port: number;
+  secure: boolean;
+  user: string;
+  pass: string;
+};
+
+function smtpSettings(): SmtpSettings | null {
+  const user = process.env["SMTP_USER"];
+  const pass = process.env["SMTP_PASS"];
+  if (!user || !pass) return null;
+
+  const port = Number(process.env["SMTP_PORT"] ?? 465);
+  return {
+    host: process.env["SMTP_HOST"] ?? "smtp.gmail.com",
+    port: Number.isFinite(port) ? port : 465,
+    secure: port !== 587,
+    user,
+    pass,
+  };
+}
+
+async function sendViaSmtp(settings: SmtpSettings, messages: Message[]): Promise<boolean[]> {
+  try {
+    const { default: nodemailer } = await import("nodemailer");
+    const transport = nodemailer.createTransport({
+      host: settings.host,
+      port: settings.port,
+      secure: settings.secure,
+      auth: { user: settings.user, pass: settings.pass },
+    });
+
+    const results: boolean[] = [];
+    for (const message of messages) {
+      try {
+        await transport.sendMail({
+          from: fromAddress(),
+          to: message.to,
+          replyTo: message.replyTo,
+          subject: message.subject,
+          text: message.text,
+          html: message.html,
+        });
+        results.push(true);
+      } catch (error) {
+        console.error("[booking] SMTP send failed", error);
+        results.push(false);
+      }
+    }
+    transport.close();
+    return results;
+  } catch (error) {
+    console.error("[booking] SMTP transport unavailable", error);
+    return messages.map(() => false);
   }
+}
+
+async function sendViaResend(message: Message): Promise<boolean> {
+  const key = process.env["RESEND_API_KEY"];
+  if (!key) return false;
 
   try {
     const response = await fetch(ENDPOINT, {
@@ -150,29 +226,52 @@ async function send(payload: Record<string, unknown>): Promise<boolean> {
         authorization: `Bearer ${key}`,
         "content-type": "application/json",
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        from: fromAddress(),
+        to: [message.to],
+        reply_to: message.replyTo,
+        subject: message.subject,
+        text: message.text,
+        html: message.html,
+      }),
     });
 
     if (!response.ok) {
-      console.error("[booking] email provider rejected the message", response.status, await response.text());
+      console.error(
+        "[booking] Resend rejected the message",
+        response.status,
+        await response.text(),
+      );
       return false;
     }
     return true;
   } catch (error) {
-    console.error("[booking] email send failed", error);
+    console.error("[booking] Resend send failed", error);
     return false;
   }
 }
 
+/** Sends messages over SMTP when configured, otherwise through Resend. */
+async function deliver(messages: Message[]): Promise<boolean[]> {
+  const smtp = smtpSettings();
+  if (smtp) return sendViaSmtp(smtp, messages);
+
+  if (!process.env["RESEND_API_KEY"]) {
+    console.warn(
+      "[booking] No email transport configured (SMTP_USER/SMTP_PASS or RESEND_API_KEY) — booking stored, emails not sent.",
+    );
+    return messages.map(() => false);
+  }
+
+  return Promise.all(messages.map(sendViaResend));
+}
+
 /** Sends the studio notification and the visitor's confirmation. */
 export async function sendBookingEmails(booking: BookingDetails) {
-  const from = fromAddress();
-
-  const [studio, client] = await Promise.all([
-    send({
-      from,
-      to: [notifyAddress()],
-      reply_to: booking.email,
+  const messages: Message[] = [
+    {
+      to: notifyAddress(),
+      replyTo: booking.email,
       subject: `Consultation booked — ${booking.name}, ${formatDayLabel(booking.date)}`,
       text: [
         "New consultation booking",
@@ -189,11 +288,10 @@ export async function sendBookingEmails(booking: BookingDetails) {
         .filter(Boolean)
         .join("\n"),
       html: studioEmail(booking),
-    }),
-    send({
-      from,
-      to: [booking.email],
-      reply_to: notifyAddress(),
+    },
+    {
+      to: booking.email,
+      replyTo: notifyAddress(),
       subject: `Your consultation is booked — ${formatDayLabel(booking.date)}`,
       text: [
         `Hello ${booking.name},`,
@@ -211,10 +309,11 @@ export async function sendBookingEmails(booking: BookingDetails) {
         `Reference: ${booking.id}`,
       ].join("\n"),
       html: clientEmail(booking),
-    }),
-  ]);
+    },
+  ];
 
-  return { studio, client };
+  const [studio, client] = await deliver(messages);
+  return { studio: studio ?? false, client: client ?? false };
 }
 
 export { CONSULTATION };

@@ -110,7 +110,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             className="aspect-[16/10] w-full object-cover object-top transition-transform duration-[900ms] ease-out group-hover:scale-[1.025]"
           />
         ) : (
-          <MembersOnlyCover project={project} />
+          <MonogramCover project={project} />
         )}
         <span className="label-mono absolute top-4 left-4 bg-[#0b0b0c]/80 px-3 py-2 text-[#f6f2e9] backdrop-blur-sm">
           {project.status}
@@ -160,10 +160,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 /**
- * Representative cover for a project whose site is not publicly readable.
+ * Representative cover for a project shown as a monogram card.
  * Drawn in the site's own design language rather than borrowed stock imagery.
  */
-function MembersOnlyCover({ project }: { project: Project }) {
+function MonogramCover({ project }: { project: Project }) {
   const initials = project.name
     .split(" ")
     .map((word) => word[0])
@@ -186,7 +186,7 @@ function MembersOnlyCover({ project }: { project: Project }) {
       <div className="relative flex flex-col items-center gap-4 px-6 text-center">
         <span className="font-serif text-6xl leading-none text-[#c9ab77]">{initials}</span>
         <span className="label-mono text-[0.6rem] text-[#f6f2e9]/55">
-          Private deployment · members only
+          Learn. Build. Develop. Innovate.
         </span>
       </div>
     </div>

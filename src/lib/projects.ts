@@ -150,7 +150,7 @@ export const PROJECTS: Project[] = [
     slug: "software-development-society",
     name: "Software Development Society",
     tagline: "Learn. Build. Develop. Innovate.",
-    url: "https://agent-6b0cede4ad95--software-development-society.netlify.app/",
+    url: "https://software-development-society.netlify.app/",
     category: "Developer education",
     categories: [
       "Software development education",
@@ -171,9 +171,9 @@ export const PROJECTS: Project[] = [
     disciplines: ["Learning platform", "Membership and access control", "Community tooling"],
     image: null,
     imageAlt:
-      "Software Development Society — a members-only programming education community, shown as a monogram card because the site is not publicly accessible.",
+      "Software Development Society — a programming education community for students and aspiring developers, shown as a monogram card.",
     accent: "#a89a7f",
-    status: "Members only",
+    status: "Live",
   },
 ];
 
