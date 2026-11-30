@@ -1,5 +1,9 @@
 /**
- * Transactional email for consultation bookings.
+ * Consultation request notifications.
+ *
+ * A visitor submits the form and the studio is emailed every field they filled
+ * in, so the appointment can be confirmed by hand from the studio inbox. The
+ * visitor is not emailed automatically; their confirmation comes from a person.
  *
  * Two transports are supported, configured in the Netlify environment:
  *
@@ -15,15 +19,13 @@
  *      BOOKING_FROM_EMAIL — a sender on a domain verified in Resend
  *
  * Optional for both:
- *      BOOKING_NOTIFY_EMAIL — where booking requests are delivered
- *                             (defaults to SITE.email)
+ *      BOOKING_NOTIFY_EMAIL — where requests are delivered (defaults to SITE.email)
  *
- * Reply-To on every message is the studio inbox, so replying to a confirmation
- * reaches the same address a client would email directly.
+ * Reply-To is the visitor's address, so hitting Reply in the studio inbox
+ * answers the person who sent the request.
  *
- * If neither transport is configured the booking is still recorded and the
- * visitor is told to expect the studio to confirm by email — nothing is
- * fabricated.
+ * If neither transport is configured the request is still stored and shown on
+ * the booking calendar; the studio simply is not emailed about it.
  */
 
 import { CONSULTATION, formatDayLabel, formatRange } from "./booking";
@@ -106,11 +108,11 @@ function rows(booking: BookingDetails) {
     ["Format", formatLabel(booking.format)],
     ["Name", booking.name],
     ["Email", booking.email],
-    booking.company ? ["Company", booking.company] : null,
-    booking.phone ? ["Telephone", booking.phone] : null,
-    booking.notes ? ["Notes", booking.notes] : null,
+    ["Company", booking.company ?? "—"],
+    ["Telephone", booking.phone ?? "—"],
+    ["Notes", booking.notes ?? "—"],
     ["Reference", booking.id],
-  ].filter(Boolean) as string[][];
+  ] as string[][];
 
   return lines
     .map(
@@ -126,33 +128,15 @@ function rows(booking: BookingDetails) {
 
 function studioEmail(booking: BookingDetails) {
   return shell(
-    `New consultation booking — ${booking.name}`,
-    `<h1 style="font-size:24px;font-weight:400;margin:0 0 16px;">New consultation booking</h1>
-     <p style="font-size:14px;line-height:1.6;margin:0 0 20px;">A one-hour consultation has been booked through the website.</p>
+    `Consultation request — ${booking.name}`,
+    `<h1 style="font-size:24px;font-weight:400;margin:0 0 16px;">New consultation request</h1>
+     <p style="font-size:14px;line-height:1.6;margin:0 0 20px;">
+       ${escapeHtml(booking.name)} has requested a one-hour consultation through the website.
+       The time is held on the calendar; reply to confirm it or to offer another slot.
+     </p>
      <table style="width:100%;border-collapse:collapse;border-top:1px solid #d8d1c2;">${rows(booking)}</table>
      <p style="font-size:13px;line-height:1.6;margin:24px 0 0;color:#6c6558;">
        Reply to this message to answer ${escapeHtml(booking.name)} directly — Reply-To is set to their address.
-     </p>`,
-  );
-}
-
-function clientEmail(booking: BookingDetails) {
-  return shell(
-    `Your consultation with Obsidian Labs Software`,
-    `<h1 style="font-size:24px;font-weight:400;margin:0 0 16px;">Your consultation is booked</h1>
-     <p style="font-size:14px;line-height:1.6;margin:0 0 20px;">
-       Hello ${escapeHtml(booking.name)}, thank you for booking a consultation with Obsidian Labs Software.
-     </p>
-     <table style="width:100%;border-collapse:collapse;border-top:1px solid #d8d1c2;">${rows({
-       ...booking,
-       notes: undefined,
-     })}</table>
-     <p style="font-size:14px;line-height:1.6;margin:24px 0 0;">
-       ${booking.format === "video" ? "We will email you a video call link before the appointment." : "We will call you on the number you supplied at the booked time."}
-       A one-hour consultation is enough to cover the business, what the software has to do, and the realistic shape of a project.
-     </p>
-     <p style="font-size:14px;line-height:1.6;margin:16px 0 0;">
-       Need to move it? Reply to this email and we will find another slot.
      </p>`,
   );
 }
@@ -180,7 +164,7 @@ function smtpSettings(): SmtpSettings | null {
   };
 }
 
-async function sendViaSmtp(settings: SmtpSettings, messages: Message[]): Promise<boolean[]> {
+async function sendViaSmtp(settings: SmtpSettings, message: Message): Promise<boolean> {
   try {
     const { default: nodemailer } = await import("nodemailer");
     const transport = nodemailer.createTransport({
@@ -190,28 +174,25 @@ async function sendViaSmtp(settings: SmtpSettings, messages: Message[]): Promise
       auth: { user: settings.user, pass: settings.pass },
     });
 
-    const results: boolean[] = [];
-    for (const message of messages) {
-      try {
-        await transport.sendMail({
-          from: fromAddress(),
-          to: message.to,
-          replyTo: message.replyTo,
-          subject: message.subject,
-          text: message.text,
-          html: message.html,
-        });
-        results.push(true);
-      } catch (error) {
-        console.error("[booking] SMTP send failed", error);
-        results.push(false);
-      }
+    try {
+      await transport.sendMail({
+        from: fromAddress(),
+        to: message.to,
+        replyTo: message.replyTo,
+        subject: message.subject,
+        text: message.text,
+        html: message.html,
+      });
+      return true;
+    } catch (error) {
+      console.error("[booking] SMTP send failed", error);
+      return false;
+    } finally {
+      transport.close();
     }
-    transport.close();
-    return results;
   } catch (error) {
     console.error("[booking] SMTP transport unavailable", error);
-    return messages.map(() => false);
+    return false;
   }
 }
 
@@ -251,69 +232,51 @@ async function sendViaResend(message: Message): Promise<boolean> {
   }
 }
 
-/** Sends messages over SMTP when configured, otherwise through Resend. */
-async function deliver(messages: Message[]): Promise<boolean[]> {
+/** Sends the message over SMTP when configured, otherwise through Resend. */
+async function deliver(message: Message): Promise<boolean> {
   const smtp = smtpSettings();
-  if (smtp) return sendViaSmtp(smtp, messages);
+  if (smtp) return sendViaSmtp(smtp, message);
 
   if (!process.env["RESEND_API_KEY"]) {
     console.warn(
-      "[booking] No email transport configured (SMTP_USER/SMTP_PASS or RESEND_API_KEY) — booking stored, emails not sent.",
+      "[booking] No email transport configured (SMTP_USER/SMTP_PASS or RESEND_API_KEY) — request stored, studio not notified.",
     );
-    return messages.map(() => false);
+    return false;
   }
 
-  return Promise.all(messages.map(sendViaResend));
+  return sendViaResend(message);
 }
 
-/** Sends the studio notification and the visitor's confirmation. */
-export async function sendBookingEmails(booking: BookingDetails) {
-  const messages: Message[] = [
-    {
-      to: notifyAddress(),
-      replyTo: booking.email,
-      subject: `Consultation booked — ${booking.name}, ${formatDayLabel(booking.date)}`,
-      text: [
-        "New consultation booking",
-        "",
-        `When: ${slotLine(booking)}`,
-        `Format: ${formatLabel(booking.format)}`,
-        `Name: ${booking.name}`,
-        `Email: ${booking.email}`,
-        booking.company ? `Company: ${booking.company}` : null,
-        booking.phone ? `Telephone: ${booking.phone}` : null,
-        booking.notes ? `Notes: ${booking.notes}` : null,
-        `Reference: ${booking.id}`,
-      ]
-        .filter(Boolean)
-        .join("\n"),
-      html: studioEmail(booking),
-    },
-    {
-      to: booking.email,
-      replyTo: notifyAddress(),
-      subject: `Your consultation is booked — ${formatDayLabel(booking.date)}`,
-      text: [
-        `Hello ${booking.name},`,
-        "",
-        "Your consultation with Obsidian Labs Software is booked.",
-        "",
-        `When: ${slotLine(booking)}`,
-        `Format: ${formatLabel(booking.format)}`,
-        booking.format === "video"
-          ? "We will email a video call link before the appointment."
-          : "We will call you at the booked time.",
-        "",
-        "Need to move it? Reply to this email and we will find another slot.",
-        "",
-        `Reference: ${booking.id}`,
-      ].join("\n"),
-      html: clientEmail(booking),
-    },
-  ];
+/**
+ * Emails the studio the details of a consultation request.
+ *
+ * Resolves to whether the notification was accepted by the transport. A false
+ * result never loses the request: it is already stored and blocked out on the
+ * calendar, and the visitor is told to expect a reply from the studio.
+ */
+export async function notifyStudioOfBooking(booking: BookingDetails) {
+  const message: Message = {
+    to: notifyAddress(),
+    replyTo: booking.email,
+    subject: `Consultation request — ${booking.name}, ${formatDayLabel(booking.date)}`,
+    text: [
+      "New consultation request",
+      "",
+      `When: ${slotLine(booking)}`,
+      `Format: ${formatLabel(booking.format)}`,
+      `Name: ${booking.name}`,
+      `Email: ${booking.email}`,
+      `Company: ${booking.company ?? "—"}`,
+      `Telephone: ${booking.phone ?? "—"}`,
+      `Notes: ${booking.notes ?? "—"}`,
+      `Reference: ${booking.id}`,
+      "",
+      "Reply to this message to answer the visitor directly.",
+    ].join("\n"),
+    html: studioEmail(booking),
+  };
 
-  const [studio, client] = await deliver(messages);
-  return { studio: studio ?? false, client: client ?? false };
+  return { studio: await deliver(message) };
 }
 
 export { CONSULTATION };

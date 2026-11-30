@@ -81,7 +81,7 @@ const STEPS = [
   {
     step: "03",
     title: "Get it confirmed",
-    body: "You receive a confirmation email immediately, and the studio is notified at the same time. For a video call we send the link before the appointment.",
+    body: "Your details go straight to the studio inbox and we confirm the time by email within one business day. For a video call we send the link before the appointment.",
   },
 ];
 

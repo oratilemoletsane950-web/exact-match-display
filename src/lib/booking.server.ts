@@ -20,7 +20,7 @@ import {
   unavailableKeys,
   type Slot,
 } from "./booking";
-import { sendBookingEmails, type BookingDetails } from "./email.server";
+import { notifyStudioOfBooking, type BookingDetails } from "./email.server";
 
 type BookingFormat = "phone" | "video";
 
@@ -201,9 +201,9 @@ export const bookConsultation = createServerFn({ method: "POST" })
     const claimed = await claimSlot(key, record);
     if (!claimed) return { ok: false as const, error: "slot-taken" as const };
 
-    const delivery = await sendBookingEmails(record).catch((error) => {
-      console.error("[booking] email delivery threw", error);
-      return { studio: false, client: false };
+    const delivery = await notifyStudioOfBooking(record).catch((error) => {
+      console.error("[booking] studio notification threw", error);
+      return { studio: false };
     });
 
     return {
@@ -213,7 +213,7 @@ export const bookConsultation = createServerFn({ method: "POST" })
       hour: record.hour,
       format: record.format,
       email: record.email,
-      emailDelivered: delivery.client,
+      studioNotified: delivery.studio,
     };
   });
 

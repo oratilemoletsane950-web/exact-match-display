@@ -429,7 +429,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: "Can I book a consultation instead of emailing?",
-    a: "Yes. One-hour consultations are available on Thursdays and Fridays between 12:00 and 16:00 South African time, by telephone or video call. Open slots are shown on the booking page and you receive a confirmation email immediately.",
+    a: "Yes. One-hour consultations are available on Thursdays and Fridays between 12:00 and 16:00 South African time, by telephone or video call. Open slots are shown on the booking page; pick one, send your details, and the studio confirms the time by email.",
   },
   {
     q: "How long does a project take?",

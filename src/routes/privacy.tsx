@@ -52,7 +52,7 @@ function PrivacyPage() {
           paragraphs: [
             "Consultations are one hour, by telephone or video call, on Thursdays and Fridays between 12:00 and 16:00 South African time. When you book, we store the details above against that slot so the appointment can be confirmed and honoured.",
             "The booking calendar shows which times are taken, but never who booked them. Your name, contact details and notes are visible only to the studio.",
-            "Booking confirmation and notification emails are sent through a transactional email provider acting as our operator. If you need to move or cancel an appointment, reply to the confirmation email or write to the address below.",
+            "When you submit a booking request, its details are emailed to the studio through a transactional email provider acting as our operator. If you need to move or cancel an appointment, reply to our confirmation or write to the address below.",
           ],
         },
         {

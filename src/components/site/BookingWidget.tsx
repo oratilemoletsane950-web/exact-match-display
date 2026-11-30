@@ -25,7 +25,7 @@ export function BookingWidget() {
     hour: number;
     format: "phone" | "video";
     email: string;
-    emailDelivered: boolean;
+    studioNotified: boolean;
   } | null>(null);
 
   const [fields, setFields] = useState({
@@ -148,8 +148,8 @@ export function BookingWidget() {
         role="status"
         className="border border-[color:var(--rule-strong)] bg-[color:var(--card)] p-8 lg:p-10"
       >
-        <p className="label-mono text-[color:var(--gold-text)]">Appointment confirmed</p>
-        <h3 className="mt-4 font-serif text-3xl">Your consultation is booked.</h3>
+        <p className="label-mono text-[color:var(--gold-text)]">Request received</p>
+        <h3 className="mt-4 font-serif text-3xl">Your request is with the studio.</h3>
         <dl className="mt-6 space-y-3 border-t border-[color:var(--rule)] pt-6 text-sm">
           <div className="flex flex-wrap justify-between gap-3">
             <dt className="text-muted-foreground">When</dt>
@@ -167,12 +167,12 @@ export function BookingWidget() {
           </div>
         </dl>
         <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-          {confirmation.emailDelivered
-            ? `A confirmation email is on its way to ${confirmation.email}. `
-            : `Your appointment is recorded. If you do not receive a confirmation email at ${confirmation.email} within a day, email continentalobsidian@gmail.com. `}
+          {confirmation.studioNotified
+            ? `We have your details and the studio has been notified. A confirmation will follow by email to ${confirmation.email}. `
+            : `Your request is recorded. Email continentalobsidian@gmail.com if you have not heard back at ${confirmation.email} within a day. `}
           {confirmation.format === "video"
-            ? "We will send the video call link before the appointment."
-            : "We will call the number you supplied at the booked time."}
+            ? "The video call link is sent once the time is confirmed."
+            : "We call the number you supplied once the time is confirmed."}
         </p>
         <button
           type="button"
@@ -380,7 +380,7 @@ export function BookingWidget() {
             {submitting ? "Booking…" : "Confirm appointment"}
           </button>
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            You will receive a confirmation email, and the studio is notified immediately.
+            The studio is notified straight away and confirms every appointment by email.
           </p>
         </form>
       </div>
