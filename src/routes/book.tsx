@@ -9,7 +9,7 @@ import { absoluteUrl, MAILTO, SITE } from "@/lib/site";
 
 const TITLE = "Book a Consultation | Obsidian Labs Software";
 const DESCRIPTION =
-  "Book a one-hour consultation with Obsidian Labs Software — Thursdays and Fridays, 12:00 to 16:00 SAST, by telephone or video call. Choose an open slot and receive an email confirmation.";
+  "Book a one-hour consultation with Obsidian Labs Software — Thursdays and Fridays, 12:00 to 16:00 SAST, by telephone or video call. Choose an open slot and the studio confirms the time by email.";
 
 export const Route = createFileRoute("/book")({
   head: () => ({
