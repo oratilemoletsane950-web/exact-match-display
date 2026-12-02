@@ -12,6 +12,7 @@ import {
 } from "@/lib/booking";
 import { track } from "@/lib/analytics";
 import { bookConsultation, getAvailability, type AvailabilityResult } from "@/lib/booking.server";
+import { MAILTO, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type Choice = { date: string; hour: number };
@@ -129,8 +130,7 @@ export function BookingWidget() {
             "Please add a few sentences about what you would like to discuss (at least 20 characters).",
           "consent-required": "Please agree to the privacy notice so we can store your booking.",
           "slot-unavailable": "That time is no longer available. Please pick another slot.",
-          "rate-limited":
-            "Too many requests from this connection. Please wait a few minutes, or email the studio at continentalobsidian@gmail.com.",
+          "rate-limited": `Too many requests from this connection. Please wait a few minutes, or email the studio at ${SITE.email}.`,
           rejected: "The booking could not be accepted. Please try again or email the studio.",
         };
         setFormError(messages[result.error] ?? "Something went wrong. Please try again.");
@@ -189,16 +189,17 @@ export function BookingWidget() {
           </div>
         </dl>
         <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-          {confirmation.studioNotified
-            ? `We have your details and the studio has been notified. A confirmation will follow by email to ${confirmation.email}. `
-            : `Your request is recorded. Email continentalobsidian@gmail.com if you have not heard back at ${confirmation.email} within a day. `}
-          The video call link is sent once the time is confirmed.
+          The time is now held for you. The studio confirms every appointment by email to{" "}
+          <span className="text-foreground">{confirmation.email}</span> within one business day, and
+          sends the video call link with the confirmation. If you have not heard back by then, write
+          to{" "}
+          <a href={MAILTO} className="link-underline hover:link-underline-hover">
+            {SITE.email}
+          </a>{" "}
+          and we will confirm the time directly. The video call link reaches you once the time is
+          confirmed.
         </p>
-        <button
-          type="button"
-          onClick={() => setConfirmation(null)}
-          className="lux-btn-ghost mt-8"
-        >
+        <button type="button" onClick={() => setConfirmation(null)} className="lux-btn-ghost mt-8">
           Book another consultation
         </button>
       </div>
@@ -216,8 +217,8 @@ export function BookingWidget() {
           </p>
         </div>
         <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">
-          One-hour video consultations, Monday to Friday between 12:00 and 16:00 South African
-          time. Slots already taken are shown in grey; we never display who booked them.
+          One-hour video consultations, Monday to Friday between 12:00 and 16:00 South African time.
+          Slots already taken are shown in grey; we never display who booked them.
         </p>
 
         {loadError && (
@@ -229,6 +230,20 @@ export function BookingWidget() {
         <div className="mt-8 divide-y divide-[color:var(--rule)] border-y border-[color:var(--rule)]">
           {loading && !availability ? (
             <div className="py-10 text-sm text-muted-foreground">Loading available times…</div>
+          ) : availability && openCount === 0 ? (
+            <div className="py-10">
+              <p className="text-sm">Every published time is taken for the next six weeks.</p>
+              <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">
+                Email{" "}
+                <a
+                  href={MAILTO}
+                  className="link-underline hover:link-underline-hover text-foreground"
+                >
+                  {SITE.email}
+                </a>{" "}
+                with the times that suit you and the studio will arrange one outside the calendar.
+              </p>
+            </div>
           ) : (
             days.map(({ date, slots }) => (
               <div key={date} className="grid gap-3 py-5 md:grid-cols-12 md:items-center">
@@ -459,7 +474,10 @@ export function BookingWidget() {
           </div>
 
           {formError && (
-            <p role="alert" className="mt-5 border-l-2 border-[color:var(--destructive)] pl-3 text-sm">
+            <p
+              role="alert"
+              className="mt-5 border-l-2 border-[color:var(--destructive)] pl-3 text-sm"
+            >
               {formError}
             </p>
           )}

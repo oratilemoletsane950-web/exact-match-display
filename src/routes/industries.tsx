@@ -20,6 +20,11 @@ export const Route = createFileRoute("/industries")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:url", content: absoluteUrl("/industries") },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: absoluteUrl("/images/og.jpg") },
+      { property: "og:image:alt", content: "Industries served by Obsidian Labs Software" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [{ rel: "canonical", href: absoluteUrl("/industries") }],
     scripts: [

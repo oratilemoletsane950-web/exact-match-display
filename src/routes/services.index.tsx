@@ -33,6 +33,14 @@ export const Route = createFileRoute("/services/")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:url", content: absoluteUrl("/services") },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: absoluteUrl("/images/og.jpg") },
+      {
+        property: "og:image:alt",
+        content: "Websites, applications and business systems by Obsidian Labs Software",
+      },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [{ rel: "canonical", href: absoluteUrl("/services") }],
     scripts: [
@@ -116,8 +124,8 @@ function ServicesPage() {
           <Reveal>
             <h2 className="display-md max-w-[24ch]">Six ways we build, each with its own page.</h2>
             <p className="mt-5 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">
-              Detailed scope, deliverables and questions for each discipline — written for the people
-              who will actually commission the work.
+              Detailed scope, deliverables and questions for each discipline — written for the
+              people who will actually commission the work.
             </p>
           </Reveal>
           <div className="mt-10 grid gap-px bg-[color:var(--rule)] sm:grid-cols-2 lg:grid-cols-3">
@@ -132,7 +140,9 @@ function ServicesPage() {
                 <p className="mt-3 font-serif text-xl leading-snug transition-colors group-hover:text-[color:var(--gold-text)]">
                   {page.title}
                 </p>
-                <span className="label-mono mt-4 inline-block text-muted-foreground">Read more →</span>
+                <span className="label-mono mt-4 inline-block text-muted-foreground">
+                  Read more →
+                </span>
               </Link>
             ))}
           </div>

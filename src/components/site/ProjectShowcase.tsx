@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 
 import { Reveal, Section } from "@/components/site/primitives";
@@ -67,13 +68,13 @@ export function ProjectShowcase({ id = "projects" }: { id?: string }) {
                 Let&rsquo;s turn your idea into a working digital product.
               </h3>
             </div>
-            <a
-              href="/contact"
+            <Link
+              to="/book"
               onClick={() => track("start_project_click", { source: "project_showcase" })}
               className="lux-btn shrink-0"
             >
-              Start a Project
-            </a>
+              Book a consultation
+            </Link>
           </div>
         </Reveal>
       </div>
@@ -119,10 +120,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
       <div className="flex flex-1 flex-col p-6 lg:p-7">
         <div className="flex items-baseline justify-between gap-4">
-          <span
-            className="label-mono text-[0.625rem]"
-            style={{ color: project.accent }}
-          >
+          <span className="label-mono text-[0.625rem]" style={{ color: project.accent }}>
             {project.category}
           </span>
           <span className="label-mono text-white/35">{String(index + 1).padStart(2, "0")}</span>
