@@ -21,6 +21,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as PortfolioIndexRouteImport } from './routes/portfolio.index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as StudioEmailRouteImport } from './routes/studio.email'
 import { Route as PortfolioGroupIndexRouteImport } from './routes/portfolio.$group.index'
 import { Route as PortfolioGroupSlugRouteImport } from './routes/portfolio.$group.$slug'
 
@@ -84,6 +85,11 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioEmailRoute = StudioEmailRouteImport.update({
+  id: '/studio/email',
+  path: '/studio/email',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PortfolioGroupIndexRoute = PortfolioGroupIndexRouteImport.update({
   id: '/portfolio/$group/',
   path: '/portfolio/$group/',
@@ -106,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/projects': typeof ProjectsRoute
   '/terms': typeof TermsRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/studio/email': typeof StudioEmailRoute
   '/portfolio/': typeof PortfolioIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/portfolio/$group/$slug': typeof PortfolioGroupSlugRoute
@@ -122,6 +129,7 @@ export interface FileRoutesByTo {
   '/projects': typeof ProjectsRoute
   '/terms': typeof TermsRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/studio/email': typeof StudioEmailRoute
   '/portfolio': typeof PortfolioIndexRoute
   '/services': typeof ServicesIndexRoute
   '/portfolio/$group/$slug': typeof PortfolioGroupSlugRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   '/projects': typeof ProjectsRoute
   '/terms': typeof TermsRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/studio/email': typeof StudioEmailRoute
   '/portfolio/': typeof PortfolioIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/portfolio/$group/$slug': typeof PortfolioGroupSlugRoute
@@ -157,6 +166,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/terms'
     | '/services/$slug'
+    | '/studio/email'
     | '/portfolio/'
     | '/services/'
     | '/portfolio/$group/$slug'
@@ -173,6 +183,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/terms'
     | '/services/$slug'
+    | '/studio/email'
     | '/portfolio'
     | '/services'
     | '/portfolio/$group/$slug'
@@ -189,6 +200,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/terms'
     | '/services/$slug'
+    | '/studio/email'
     | '/portfolio/'
     | '/services/'
     | '/portfolio/$group/$slug'
@@ -206,6 +218,7 @@ export interface RootRouteChildren {
   ProjectsRoute: typeof ProjectsRoute
   TermsRoute: typeof TermsRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  StudioEmailRoute: typeof StudioEmailRoute
   PortfolioIndexRoute: typeof PortfolioIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   PortfolioGroupSlugRoute: typeof PortfolioGroupSlugRoute
@@ -298,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio/email': {
+      id: '/studio/email'
+      path: '/studio/email'
+      fullPath: '/studio/email'
+      preLoaderRoute: typeof StudioEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/portfolio/$group/': {
       id: '/portfolio/$group/'
       path: '/portfolio/$group'
@@ -326,6 +346,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsRoute: ProjectsRoute,
   TermsRoute: TermsRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  StudioEmailRoute: StudioEmailRoute,
   PortfolioIndexRoute: PortfolioIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   PortfolioGroupSlugRoute: PortfolioGroupSlugRoute,

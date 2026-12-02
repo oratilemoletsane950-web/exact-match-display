@@ -5,4 +5,7 @@ Allow: /
 Disallow: /_serverFn/
 Disallow: /api/
 
+# Internal studio pages.
+Disallow: /studio/
+
 Sitemap: https://obsidianlabssoftware.netlify.app/sitemap.xml

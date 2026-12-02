@@ -30,6 +30,11 @@
  *
  * If neither transport is configured the request is still stored and shown on
  * the booking calendar; the studio simply is not emailed about it.
+ *
+ * Open `/studio/email` on the deployed site to see which transport is in use,
+ * whether the provider accepts the credentials right now, and how the last
+ * notification went. That page reads this configuration without revealing the
+ * password, the API key or the message body.
  */
 
 import {
@@ -41,6 +46,14 @@ import {
   formatRange,
   optionLabel,
 } from "./booking";
+import {
+  fromAddress,
+  notifyAddress,
+  safeErrorMessage,
+  smtpSettings,
+  transportKind,
+} from "./email-config";
+import { recordNotificationAttempt } from "./email-health.server";
 import { SITE } from "./site";
 
 export type BookingDetails = {
@@ -72,22 +85,6 @@ type Message = {
   text: string;
   html: string;
 };
-
-function fromAddress() {
-  const configured = process.env["BOOKING_FROM_EMAIL"];
-  if (configured) return configured;
-
-  // Gmail only accepts a From address it can send as: the authenticated
-  // account itself, or an alias verified on that account.
-  const smtpUser = process.env["SMTP_USER"];
-  if (smtpUser) return `Obsidian Labs Software <${smtpUser}>`;
-
-  return "Obsidian Labs Software <bookings@obsidianlabssoftware.co.za>";
-}
-
-function notifyAddress() {
-  return process.env["BOOKING_NOTIFY_EMAIL"] ?? SITE.email;
-}
 
 function slotLine(booking: BookingDetails) {
   return `${formatDayLabel(booking.date)} · ${formatRange(booking.hour)} SAST`;
@@ -165,30 +162,15 @@ function studioEmail(booking: BookingDetails) {
   );
 }
 
-type SmtpSettings = {
-  host: string;
-  port: number;
-  secure: boolean;
-  user: string;
-  pass: string;
-};
+/** Whether the provider accepted the message, and a scrubbed reason if not. */
+type Delivery = { ok: boolean; detail: string };
 
-function smtpSettings(): SmtpSettings | null {
-  const user = process.env["SMTP_USER"];
-  const pass = process.env["SMTP_PASS"];
-  if (!user || !pass) return null;
+async function sendViaSmtp(
+  settings: NonNullable<ReturnType<typeof smtpSettings>>,
+  message: Message,
+): Promise<Delivery> {
+  const secrets = [settings.pass, settings.user];
 
-  const port = Number(process.env["SMTP_PORT"] ?? 465);
-  return {
-    host: process.env["SMTP_HOST"] ?? "smtp.gmail.com",
-    port: Number.isFinite(port) ? port : 465,
-    secure: port !== 587,
-    user,
-    pass,
-  };
-}
-
-async function sendViaSmtp(settings: SmtpSettings, message: Message): Promise<boolean> {
   try {
     const { default: nodemailer } = await import("nodemailer");
     const transport = nodemailer.createTransport({
@@ -196,6 +178,9 @@ async function sendViaSmtp(settings: SmtpSettings, message: Message): Promise<bo
       port: settings.port,
       secure: settings.secure,
       auth: { user: settings.user, pass: settings.pass },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
     });
 
     try {
@@ -207,29 +192,25 @@ async function sendViaSmtp(settings: SmtpSettings, message: Message): Promise<bo
         text: message.text,
         html: message.html,
       });
-      return true;
+      return { ok: true, detail: "accepted by the SMTP server" };
     } catch (error) {
       // Never log the message body: it holds the visitor's personal details.
-      console.error(
-        "[booking] SMTP send failed:",
-        error instanceof Error ? error.message : "unknown error",
-      );
-      return false;
+      const detail = safeErrorMessage(error, secrets);
+      console.error("[booking] SMTP send failed:", detail);
+      return { ok: false, detail };
     } finally {
       transport.close();
     }
   } catch (error) {
-    console.error(
-      "[booking] SMTP transport unavailable:",
-      error instanceof Error ? error.message : "unknown error",
-    );
-    return false;
+    const detail = safeErrorMessage(error, secrets);
+    console.error("[booking] SMTP transport unavailable:", detail);
+    return { ok: false, detail };
   }
 }
 
-async function sendViaResend(message: Message): Promise<boolean> {
+async function sendViaResend(message: Message): Promise<Delivery> {
   const key = process.env["RESEND_API_KEY"];
-  if (!key) return false;
+  if (!key) return { ok: false, detail: "RESEND_API_KEY is not set" };
 
   try {
     const response = await fetch(ENDPOINT, {
@@ -246,32 +227,31 @@ async function sendViaResend(message: Message): Promise<boolean> {
         text: message.text,
         html: message.html,
       }),
+      signal: AbortSignal.timeout(15_000),
     });
 
     if (!response.ok) {
       console.error("[booking] Resend rejected the message", response.status);
-      return false;
+      return { ok: false, detail: `Resend answered HTTP ${response.status}` };
     }
-    return true;
+    return { ok: true, detail: "accepted by Resend" };
   } catch (error) {
-    console.error(
-      "[booking] Resend send failed:",
-      error instanceof Error ? error.message : "unknown error",
-    );
-    return false;
+    const detail = safeErrorMessage(error, [key]);
+    console.error("[booking] Resend send failed:", detail);
+    return { ok: false, detail };
   }
 }
 
 /** Sends the message over SMTP when configured, otherwise through Resend. */
-async function deliver(message: Message): Promise<boolean> {
+async function deliver(message: Message): Promise<Delivery> {
   const smtp = smtpSettings();
   if (smtp) return sendViaSmtp(smtp, message);
 
   if (!process.env["RESEND_API_KEY"]) {
-    console.warn(
-      "[booking] No email transport configured (SMTP_USER/SMTP_PASS or RESEND_API_KEY) — request stored, studio not notified.",
-    );
-    return false;
+    const detail =
+      "No transport configured: set SMTP_USER and SMTP_PASS (or RESEND_API_KEY) on this deployment";
+    console.warn(`[booking] ${detail} — request stored, studio not notified.`);
+    return { ok: false, detail };
   }
 
   return sendViaResend(message);
@@ -299,7 +279,18 @@ export async function notifyStudioOfBooking(booking: BookingDetails) {
     html: studioEmail(booking),
   };
 
-  return { studio: await deliver(message) };
+  const delivery = await deliver(message);
+
+  // Recorded so the studio diagnostics page can show why an email did not
+  // arrive, long after the visitor has closed the confirmation screen.
+  await recordNotificationAttempt({
+    at: new Date().toISOString(),
+    ok: delivery.ok,
+    transport: transportKind(),
+    detail: delivery.detail,
+  });
+
+  return { studio: delivery.ok };
 }
 
 export { CONSULTATION } from "./booking";

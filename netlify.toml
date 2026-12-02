@@ -37,3 +37,10 @@
   for = "/book"
   [headers.values]
     Cache-Control = "no-store"
+
+# Internal studio diagnostics: reachable by URL, never indexed or cached.
+[[headers]]
+  for = "/studio/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-store"
