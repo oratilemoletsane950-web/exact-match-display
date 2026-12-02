@@ -5,7 +5,11 @@
  * in, so the appointment can be confirmed by hand from the studio inbox. The
  * visitor is not emailed automatically; their confirmation comes from a person.
  *
- * Two transports are supported, configured in the Netlify environment:
+ * Credentials are read from the environment at send time and never written to
+ * the repository, the client bundle or the logs. On Netlify they belong in
+ * Site configuration → Environment variables, marked "Contains secret values".
+ *
+ * Two transports are supported:
  *
  * 1. SMTP (preferred — sends from the studio's own Gmail address, so no domain
  *    purchase or DNS verification is needed):
@@ -28,7 +32,15 @@
  * the booking calendar; the studio simply is not emailed about it.
  */
 
-import { CONSULTATION, formatDayLabel, formatRange } from "./booking";
+import {
+  BUDGET_OPTIONS,
+  ENGAGEMENT_OPTIONS,
+  SOURCE_OPTIONS,
+  TIMELINE_OPTIONS,
+  formatDayLabel,
+  formatRange,
+  optionLabel,
+} from "./booking";
 import { SITE } from "./site";
 
 export type BookingDetails = {
@@ -38,9 +50,17 @@ export type BookingDetails = {
   name: string;
   email: string;
   company?: string | undefined;
+  role?: string | undefined;
   phone?: string | undefined;
-  format: "phone" | "video";
+  country?: string | undefined;
+  engagement?: string | undefined;
+  budget?: string | undefined;
+  timeline?: string | undefined;
+  source?: string | undefined;
   notes?: string | undefined;
+  links?: string | undefined;
+  /** Consultations are held by video call; kept in the record for the studio. */
+  format: "video";
 };
 
 const ENDPOINT = "https://api.resend.com/emails";
@@ -73,10 +93,6 @@ function slotLine(booking: BookingDetails) {
   return `${formatDayLabel(booking.date)} · ${formatRange(booking.hour)} SAST`;
 }
 
-function formatLabel(format: BookingDetails["format"]) {
-  return format === "video" ? "Video call" : "Telephone call";
-}
-
 function escapeHtml(value: string) {
   return value
     .replace(/&/g, "&amp;")
@@ -102,19 +118,29 @@ function shell(title: string, body: string) {
 </body></html>`;
 }
 
-function rows(booking: BookingDetails) {
-  const lines = [
+/** The request as plain rows, in the order the studio wants to read it. */
+function fields(booking: BookingDetails): string[][] {
+  return [
     ["When", slotLine(booking)],
-    ["Format", formatLabel(booking.format)],
+    ["Format", "Video call"],
     ["Name", booking.name],
     ["Email", booking.email],
     ["Company", booking.company ?? "—"],
+    ["Role", booking.role ?? "—"],
     ["Telephone", booking.phone ?? "—"],
+    ["Country / time zone", booking.country ?? "—"],
+    ["Enquiry", optionLabel(ENGAGEMENT_OPTIONS, booking.engagement)],
+    ["Budget", optionLabel(BUDGET_OPTIONS, booking.budget)],
+    ["Timing", optionLabel(TIMELINE_OPTIONS, booking.timeline)],
+    ["Heard via", optionLabel(SOURCE_OPTIONS, booking.source)],
     ["Notes", booking.notes ?? "—"],
+    ["Links", booking.links ?? "—"],
     ["Reference", booking.id],
-  ] as string[][];
+  ];
+}
 
-  return lines
+function studioEmail(booking: BookingDetails) {
+  const table = fields(booking)
     .map(
       ([label, value]) =>
         `<tr><td style="padding:8px 16px 8px 0;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6c6558;vertical-align:top;white-space:nowrap;">${escapeHtml(
@@ -124,17 +150,15 @@ function rows(booking: BookingDetails) {
         ).replace(/\n/g, "<br />")}</td></tr>`,
     )
     .join("");
-}
 
-function studioEmail(booking: BookingDetails) {
   return shell(
     `Consultation request — ${booking.name}`,
     `<h1 style="font-size:24px;font-weight:400;margin:0 0 16px;">New consultation request</h1>
      <p style="font-size:14px;line-height:1.6;margin:0 0 20px;">
-       ${escapeHtml(booking.name)} has requested a one-hour consultation through the website.
+       ${escapeHtml(booking.name)} has requested a one-hour video consultation through the website.
        The time is held on the calendar; reply to confirm it or to offer another slot.
      </p>
-     <table style="width:100%;border-collapse:collapse;border-top:1px solid #d8d1c2;">${rows(booking)}</table>
+     <table style="width:100%;border-collapse:collapse;border-top:1px solid #d8d1c2;">${table}</table>
      <p style="font-size:13px;line-height:1.6;margin:24px 0 0;color:#6c6558;">
        Reply to this message to answer ${escapeHtml(booking.name)} directly — Reply-To is set to their address.
      </p>`,
@@ -185,13 +209,20 @@ async function sendViaSmtp(settings: SmtpSettings, message: Message): Promise<bo
       });
       return true;
     } catch (error) {
-      console.error("[booking] SMTP send failed", error);
+      // Never log the message body: it holds the visitor's personal details.
+      console.error(
+        "[booking] SMTP send failed:",
+        error instanceof Error ? error.message : "unknown error",
+      );
       return false;
     } finally {
       transport.close();
     }
   } catch (error) {
-    console.error("[booking] SMTP transport unavailable", error);
+    console.error(
+      "[booking] SMTP transport unavailable:",
+      error instanceof Error ? error.message : "unknown error",
+    );
     return false;
   }
 }
@@ -218,16 +249,15 @@ async function sendViaResend(message: Message): Promise<boolean> {
     });
 
     if (!response.ok) {
-      console.error(
-        "[booking] Resend rejected the message",
-        response.status,
-        await response.text(),
-      );
+      console.error("[booking] Resend rejected the message", response.status);
       return false;
     }
     return true;
   } catch (error) {
-    console.error("[booking] Resend send failed", error);
+    console.error(
+      "[booking] Resend send failed:",
+      error instanceof Error ? error.message : "unknown error",
+    );
     return false;
   }
 }
@@ -262,14 +292,7 @@ export async function notifyStudioOfBooking(booking: BookingDetails) {
     text: [
       "New consultation request",
       "",
-      `When: ${slotLine(booking)}`,
-      `Format: ${formatLabel(booking.format)}`,
-      `Name: ${booking.name}`,
-      `Email: ${booking.email}`,
-      `Company: ${booking.company ?? "—"}`,
-      `Telephone: ${booking.phone ?? "—"}`,
-      `Notes: ${booking.notes ?? "—"}`,
-      `Reference: ${booking.id}`,
+      ...fields(booking).map(([label, value]) => `${label}: ${value}`),
       "",
       "Reply to this message to answer the visitor directly.",
     ].join("\n"),
@@ -279,4 +302,4 @@ export async function notifyStudioOfBooking(booking: BookingDetails) {
   return { studio: await deliver(message) };
 }
 
-export { CONSULTATION };
+export { CONSULTATION } from "./booking";

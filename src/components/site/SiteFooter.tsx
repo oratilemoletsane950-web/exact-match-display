@@ -139,8 +139,8 @@ export function SiteFooter() {
           Selected projects link to working products designed and developed by {SITE.brand}. The
           portfolio under /portfolio presents original concept templates: the businesses, brand
           names, imagery and content shown inside those templates are illustrative and do not
-          represent real clients. Consultations are one hour, by telephone or video call, on
-          Thursdays and Fridays between 12:00 and 16:00 SAST.
+          represent real clients. Consultations are one hour, by video call, Monday to Friday
+          between 12:00 and 16:00 SAST.
         </p>
       </div>
     </footer>

@@ -44,13 +44,13 @@ function PrivacyPage() {
             "Correspondence: emails and messages exchanged with us, including attachments you choose to send.",
             "Technical information: standard server logs such as IP address, browser type, referring page and the pages requested, generated when you visit this website.",
             "Contract information: where you become a client, billing details and project records needed to deliver and invoice the work.",
-            "Appointment details: the name, email address, company, telephone number, chosen consultation format and notes you supply when booking a consultation, together with the time slot you selected.",
+            "Appointment details: the name, email address, company, role, telephone number, country, the type of work, budget and timing you select, the links and notes you supply when booking a consultation, together with the time slot you chose.",
           ],
         },
         {
           heading: "Appointment bookings",
           paragraphs: [
-            "Consultations are one hour, by telephone or video call, on Thursdays and Fridays between 12:00 and 16:00 South African time. When you book, we store the details above against that slot so the appointment can be confirmed and honoured.",
+            "Consultations are one hour, by video call, on Monday to Friday between 12:00 and 16:00 South African time. When you book, we store the details above against that slot so the appointment can be confirmed and honoured.",
             "The booking calendar shows which times are taken, but never who booked them. Your name, contact details and notes are visible only to the studio.",
             "When you submit a booking request, its details are emailed to the studio through a transactional email provider acting as our operator. If you need to move or cancel an appointment, reply to our confirmation or write to the address below.",
           ],

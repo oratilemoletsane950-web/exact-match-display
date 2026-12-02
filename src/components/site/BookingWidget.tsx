@@ -1,16 +1,42 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { formatDayLabel, formatRange, type SlotStatus } from "@/lib/booking";
+import {
+  BUDGET_OPTIONS,
+  ENGAGEMENT_OPTIONS,
+  SOURCE_OPTIONS,
+  TIMELINE_OPTIONS,
+  formatDayLabel,
+  formatRange,
+  type SlotOption,
+  type SlotStatus,
+} from "@/lib/booking";
 import { track } from "@/lib/analytics";
 import { bookConsultation, getAvailability, type AvailabilityResult } from "@/lib/booking.server";
 import { cn } from "@/lib/utils";
 
 type Choice = { date: string; hour: number };
 
-const FORMATS: Array<{ value: "phone" | "video"; label: string; hint: string }> = [
-  { value: "phone", label: "Telephone call", hint: "We call the number you give us." },
-  { value: "video", label: "Video call", hint: "We email a link before the appointment." },
-];
+const EMPTY_FIELDS = {
+  name: "",
+  email: "",
+  company: "",
+  role: "",
+  phone: "",
+  country: "",
+  engagement: "",
+  budget: "",
+  timeline: "",
+  source: "",
+  notes: "",
+  links: "",
+  consent: false,
+  website: "",
+};
+
+type Fields = typeof EMPTY_FIELDS;
+
+const INPUT_CLASS =
+  "w-full border border-[color:var(--input)] bg-[color:var(--card)] px-3 py-2.5 text-sm outline-none focus:border-[color:var(--gold)]";
 
 export function BookingWidget() {
   const [availability, setAvailability] = useState<AvailabilityResult | null>(null);
@@ -23,21 +49,11 @@ export function BookingWidget() {
     reference: string;
     date: string;
     hour: number;
-    format: "phone" | "video";
     email: string;
     studioNotified: boolean;
   } | null>(null);
 
-  const [fields, setFields] = useState({
-    name: "",
-    email: "",
-    company: "",
-    phone: "",
-    format: "phone" as "phone" | "video",
-    notes: "",
-    consent: false,
-    website: "",
-  });
+  const [fields, setFields] = useState<Fields>(EMPTY_FIELDS);
 
   const load = useMemo(
     () => async () => {
@@ -66,6 +82,9 @@ export function BookingWidget() {
       0,
     ) ?? 0;
 
+  const set = <K extends keyof Fields>(key: K, value: Fields[K]) =>
+    setFields((current) => ({ ...current, [key]: value }));
+
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!choice) {
@@ -84,9 +103,15 @@ export function BookingWidget() {
           name: fields.name,
           email: fields.email,
           company: fields.company || undefined,
+          role: fields.role || undefined,
           phone: fields.phone || undefined,
-          format: fields.format,
-          notes: fields.notes || undefined,
+          country: fields.country || undefined,
+          engagement: fields.engagement,
+          budget: fields.budget || undefined,
+          timeline: fields.timeline,
+          source: fields.source || undefined,
+          notes: fields.notes,
+          links: fields.links || undefined,
           consent: fields.consent,
           website: fields.website,
         },
@@ -94,10 +119,14 @@ export function BookingWidget() {
 
       if (!result.ok) {
         const messages: Record<string, string> = {
-          "slot-taken": "That time was taken while you were filling in the form. Please choose another slot.",
+          "slot-taken":
+            "That time was taken while you were filling in the form. Please choose another slot.",
           "name-required": "Please give your name.",
           "email-invalid": "Please check your email address.",
-          "phone-required": "A telephone number is needed for a telephone consultation.",
+          "engagement-required": "Please choose the kind of work this is.",
+          "timeline-required": "Please tell us roughly when you would like to start.",
+          "notes-required":
+            "Please add a few sentences about what you would like to discuss (at least 20 characters).",
           "consent-required": "Please agree to the privacy notice so we can store your booking.",
           "slot-unavailable": "That time is no longer available. Please pick another slot.",
           rejected: "The booking could not be accepted. Please try again or email the studio.",
@@ -124,16 +153,7 @@ export function BookingWidget() {
 
       setConfirmation(result);
       setChoice(null);
-      setFields({
-        name: "",
-        email: "",
-        company: "",
-        phone: "",
-        format: "phone",
-        notes: "",
-        consent: false,
-        website: "",
-      });
+      setFields(EMPTY_FIELDS);
       void load();
     } catch {
       setFormError("The booking could not be sent. Please try again, or email the studio.");
@@ -159,7 +179,7 @@ export function BookingWidget() {
           </div>
           <div className="flex flex-wrap justify-between gap-3">
             <dt className="text-muted-foreground">Format</dt>
-            <dd>{confirmation.format === "video" ? "Video call" : "Telephone call"}</dd>
+            <dd>Video call</dd>
           </div>
           <div className="flex flex-wrap justify-between gap-3">
             <dt className="text-muted-foreground">Reference</dt>
@@ -170,9 +190,7 @@ export function BookingWidget() {
           {confirmation.studioNotified
             ? `We have your details and the studio has been notified. A confirmation will follow by email to ${confirmation.email}. `
             : `Your request is recorded. Email continentalobsidian@gmail.com if you have not heard back at ${confirmation.email} within a day. `}
-          {confirmation.format === "video"
-            ? "The video call link is sent once the time is confirmed."
-            : "We call the number you supplied once the time is confirmed."}
+          The video call link is sent once the time is confirmed.
         </p>
         <button
           type="button"
@@ -196,7 +214,7 @@ export function BookingWidget() {
           </p>
         </div>
         <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">
-          One-hour consultations, Thursdays and Fridays between 12:00 and 16:00 South African
+          One-hour video consultations, Monday to Friday between 12:00 and 16:00 South African
           time. Slots already taken are shown in grey; we never display who booked them.
         </p>
 
@@ -248,29 +266,35 @@ export function BookingWidget() {
               ? `${formatDayLabel(choice.date)} · ${formatRange(choice.hour)} SAST`
               : "Select a time on the left to continue."}
           </p>
+          <p className="mt-3 border-l-2 border-[color:var(--gold)] pl-3 text-xs leading-relaxed text-muted-foreground">
+            Every consultation is held by video call. The meeting link reaches you with the
+            confirmation.
+          </p>
 
           <div className="mt-6 space-y-4">
-            <Field label="Name" required>
-              <input
-                type="text"
-                required
-                autoComplete="name"
-                value={fields.name}
-                onChange={(event) => setFields((f) => ({ ...f, name: event.target.value }))}
-                className="w-full border border-[color:var(--input)] bg-transparent px-3 py-2.5 text-sm outline-none focus:border-[color:var(--gold)]"
-              />
-            </Field>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Full name" required>
+                <input
+                  type="text"
+                  required
+                  autoComplete="name"
+                  value={fields.name}
+                  onChange={(event) => set("name", event.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </Field>
 
-            <Field label="Email" required>
-              <input
-                type="email"
-                required
-                autoComplete="email"
-                value={fields.email}
-                onChange={(event) => setFields((f) => ({ ...f, email: event.target.value }))}
-                className="w-full border border-[color:var(--input)] bg-transparent px-3 py-2.5 text-sm outline-none focus:border-[color:var(--gold)]"
-              />
-            </Field>
+              <Field label="Work email" required>
+                <input
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={fields.email}
+                  onChange={(event) => set("email", event.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </Field>
+            </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Company">
@@ -278,59 +302,125 @@ export function BookingWidget() {
                   type="text"
                   autoComplete="organization"
                   value={fields.company}
-                  onChange={(event) => setFields((f) => ({ ...f, company: event.target.value }))}
-                  className="w-full border border-[color:var(--input)] bg-transparent px-3 py-2.5 text-sm outline-none focus:border-[color:var(--gold)]"
+                  onChange={(event) => set("company", event.target.value)}
+                  className={INPUT_CLASS}
                 />
               </Field>
+
+              <Field label="Role">
+                <input
+                  type="text"
+                  autoComplete="organization-title"
+                  value={fields.role}
+                  onChange={(event) => set("role", event.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </Field>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Telephone">
                 <input
                   type="tel"
                   autoComplete="tel"
                   value={fields.phone}
-                  onChange={(event) => setFields((f) => ({ ...f, phone: event.target.value }))}
-                  className="w-full border border-[color:var(--input)] bg-transparent px-3 py-2.5 text-sm outline-none focus:border-[color:var(--gold)]"
+                  onChange={(event) => set("phone", event.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </Field>
+
+              <Field label="Country or time zone">
+                <input
+                  type="text"
+                  autoComplete="country-name"
+                  placeholder="South Africa (SAST)"
+                  value={fields.country}
+                  onChange={(event) => set("country", event.target.value)}
+                  className={INPUT_CLASS}
                 />
               </Field>
             </div>
 
-            <fieldset>
-              <legend className="label-mono text-muted-foreground">How should we meet?</legend>
-              <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                {FORMATS.map((option) => (
-                  <label
-                    key={option.value}
-                    className={cn(
-                      "cursor-pointer border px-3 py-2.5 transition-colors",
-                      fields.format === option.value
-                        ? "border-[color:var(--gold)] bg-[color:var(--secondary)]"
-                        : "border-[color:var(--input)] hover:border-[color:var(--rule-strong)]",
-                    )}
-                  >
-                    <span className="flex items-center gap-2 text-sm">
-                      <input
-                        type="radio"
-                        name="format"
-                        value={option.value}
-                        checked={fields.format === option.value}
-                        onChange={() => setFields((f) => ({ ...f, format: option.value }))}
-                        className="accent-[color:var(--gold)]"
-                      />
-                      {option.label}
-                    </span>
-                    <span className="mt-1 block text-xs leading-snug text-muted-foreground">
-                      {option.hint}
-                    </span>
-                  </label>
+            <Field label="What kind of work is this?" required>
+              <select
+                required
+                value={fields.engagement}
+                onChange={(event) => set("engagement", event.target.value)}
+                className={INPUT_CLASS}
+              >
+                <option value="" disabled>
+                  Choose one
+                </option>
+                {ENGAGEMENT_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
                 ))}
-              </div>
-            </fieldset>
+              </select>
+            </Field>
 
-            <Field label="What would you like to discuss?">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Budget in mind">
+                <select
+                  value={fields.budget}
+                  onChange={(event) => set("budget", event.target.value)}
+                  className={INPUT_CLASS}
+                >
+                  <option value="">Prefer not to say</option>
+                  {BUDGET_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+
+              <Field label="When would you start?" required>
+                <select
+                  required
+                  value={fields.timeline}
+                  onChange={(event) => set("timeline", event.target.value)}
+                  className={INPUT_CLASS}
+                >
+                  <option value="" disabled>
+                    Choose one
+                  </option>
+                  {TIMELINE_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            </div>
+
+            <SelectField
+              label="How did you hear about us?"
+              value={fields.source}
+              onChange={(value) => set("source", value)}
+              options={SOURCE_OPTIONS}
+              placeholder="Rather not say"
+            />
+
+            <Field label="What would you like to discuss?" required>
               <textarea
-                rows={3}
+                rows={5}
+                required
+                minLength={20}
                 value={fields.notes}
-                onChange={(event) => setFields((f) => ({ ...f, notes: event.target.value }))}
-                className="w-full border border-[color:var(--input)] bg-transparent px-3 py-2.5 text-sm outline-none focus:border-[color:var(--gold)]"
+                onChange={(event) => set("notes", event.target.value)}
+                placeholder="The business, what the site or system has to do, who uses it, and anything that is already in place."
+                className={INPUT_CLASS}
+              />
+            </Field>
+
+            <Field label="Links">
+              <textarea
+                rows={2}
+                value={fields.links}
+                onChange={(event) => set("links", event.target.value)}
+                placeholder="Current website, a deck, or a repository — one per line."
+                className={INPUT_CLASS}
               />
             </Field>
 
@@ -339,7 +429,7 @@ export function BookingWidget() {
                 type="checkbox"
                 required
                 checked={fields.consent}
-                onChange={(event) => setFields((f) => ({ ...f, consent: event.target.checked }))}
+                onChange={(event) => set("consent", event.target.checked)}
                 className="mt-0.5 accent-[color:var(--gold)]"
               />
               <span>
@@ -360,7 +450,7 @@ export function BookingWidget() {
                   tabIndex={-1}
                   autoComplete="off"
                   value={fields.website}
-                  onChange={(event) => setFields((f) => ({ ...f, website: event.target.value }))}
+                  onChange={(event) => set("website", event.target.value)}
                 />
               </label>
             </div>
@@ -377,7 +467,7 @@ export function BookingWidget() {
             disabled={submitting || !choice}
             className="lux-btn mt-6 w-full disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {submitting ? "Booking…" : "Confirm appointment"}
+            {submitting ? "Sending…" : "Request this time"}
           </button>
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
             The studio is notified straight away and confirms every appointment by email.
@@ -405,6 +495,37 @@ function Field({
       </span>
       <span className="mt-1.5 block">{children}</span>
     </label>
+  );
+}
+
+function SelectField({
+  label,
+  value,
+  onChange,
+  options,
+  placeholder,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: SlotOption[];
+  placeholder: string;
+}) {
+  return (
+    <Field label={label}>
+      <select
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className={INPUT_CLASS}
+      >
+        <option value="">{placeholder}</option>
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </Field>
   );
 }
 

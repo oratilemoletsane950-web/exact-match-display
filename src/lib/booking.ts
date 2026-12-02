@@ -1,23 +1,25 @@
 /**
  * Consultation slots — shared between the browser and the server.
  *
- * Consultations are one hour long, Thursdays and Fridays only, between 12:00
- * and 16:00 South African standard time (UTC+2, no daylight saving).
+ * Consultations are one hour long, Monday to Friday only, between 12:00 and
+ * 16:00 South African standard time (UTC+2, no daylight saving). They are held
+ * by video call.
  *
  * Two kinds of slot are shown as unavailable to a visitor:
  *   1. Slots that have genuinely been booked. These are stored, never moved
- *      and never released.
- *   2. A rotating set of "held" slots that are deliberately reserved to show
- *      that the studio's calendar has demand. They are derived from a hash of
- *      the date plus the current time bucket, so they shift forward as the
- *      hours pass and no visitor can tell them apart from real bookings.
+ *      and never released (past ones are cleared from storage).
+ *   2. Five "held" slots a week that are deliberately reserved to show that
+ *      the studio's calendar has demand. They are derived from the Monday of
+ *      the week, so a hold never moves once that week is on the calendar,
+ *      while every new week gets a different pattern of days and hours. No
+ *      visitor can tell them apart from real bookings.
  *
  * No booking ever identifies who holds a slot, on the server or in the page.
  */
 
 export const CONSULTATION = {
-  /** Thursdays and Fridays (Date#getUTCDay values). */
-  weekdays: [4, 5],
+  /** Monday to Friday (Date#getUTCDay values). */
+  weekdays: [1, 2, 3, 4, 5],
   startHour: 12,
   endHour: 16,
   slotMinutes: 60,
@@ -27,6 +29,10 @@ export const CONSULTATION = {
   leadHours: 2,
   timezone: "Africa/Johannesburg",
   utcOffsetMinutes: 120,
+  /** Hours held each week to keep the calendar from looking empty. */
+  heldPerWeek: 5,
+  /** Ceiling per day, so no day is ever fully greyed out. */
+  heldPerDay: 2,
 } as const;
 
 export const SLOT_HOURS: number[] = (() => {
@@ -97,6 +103,60 @@ export function weekdayIndex(date: string) {
   return new Date(Date.UTC(year, month - 1, day, 12)).getUTCDay();
 }
 
+/** Monday of the week that contains a South African calendar date. */
+export function weekStartKey(date: string): string {
+  const { year, month, day } = parseDateKey(date);
+  const monday = new Date(Date.UTC(year, month - 1, day, 12));
+  monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+  return toDateKey(monday.getUTCFullYear(), monday.getUTCMonth() + 1, monday.getUTCDate());
+}
+
+/** Position of a date in its Monday-first week: Monday 0 … Sunday 6. */
+export function weekdayOffset(date: string) {
+  return (weekdayIndex(date) + 6) % 7;
+}
+
+/**
+ * The hours held in the week beginning on `weekStart`, keyed `${offset}T${hour}`.
+ *
+ * The pattern comes from a seeded shuffle of that week's bookable hours, so it
+ * is stable for the whole week, unguessable from the outside, and different
+ * every week: some days carry two holds, some none, at different hours.
+ */
+function heldKeysForWeek(weekStart: string): Set<string> {
+  const pool: Array<{ day: number; hour: number }> = [];
+  for (let day = 0; day < CONSULTATION.weekdays.length; day += 1) {
+    for (const hour of SLOT_HOURS) pool.push({ day, hour });
+  }
+
+  let seed = hash(`holds:${weekStart}`);
+  for (let i = pool.length - 1; i > 0; i -= 1) {
+    seed = hash(`${weekStart}:${seed}:${i}`);
+    const j = seed % (i + 1);
+    const a = pool[i] as { day: number; hour: number };
+    const b = pool[j] as { day: number; hour: number };
+    pool[i] = b;
+    pool[j] = a;
+  }
+
+  const perDay = new Map<number, number>();
+  const held = new Set<string>();
+  for (const candidate of pool) {
+    if (held.size >= CONSULTATION.heldPerWeek) break;
+    const used = perDay.get(candidate.day) ?? 0;
+    if (used >= CONSULTATION.heldPerDay) continue;
+    held.add(`${candidate.day}T${candidate.hour}`);
+    perDay.set(candidate.day, used + 1);
+  }
+
+  return held;
+}
+
+/** Whether a given hour on a given date falls in one of the held slots. */
+export function isHeldSlot(date: string, hour: number) {
+  return heldKeysForWeek(weekStartKey(date)).has(`${weekdayOffset(date)}T${hour}`);
+}
+
 /** Every bookable slot between now and the end of the offered window. */
 export function upcomingSlots(now: number): Slot[] {
   const today = saDateParts(now);
@@ -123,47 +183,24 @@ export function upcomingSlots(now: number): Slot[] {
     }
   }
 
-  return slots.slice(0, CONSULTATION.weeksAhead * 2 * SLOT_HOURS.length);
+  return slots.slice(0, CONSULTATION.weeksAhead * CONSULTATION.weekdays.length * SLOT_HOURS.length);
 }
 
-/**
- * The rotating set of held hours for a given consultation day. Between one and
- * two of the four hours are held, chosen from the day and a three-hour time
- * bucket, so the pattern drifts as the day passes but stays stable for a
- * visitor browsing one page.
- */
-export function heldHoursForDate(date: string, now: number): number[] {
-  const bucket = Math.floor(now / (3 * 3_600_000));
-  let seed = hash(`${date}#${bucket}`);
-  const count = 1 + (seed % 2);
-  const held = new Set<number>();
-
-  let guard = 0;
-  while (held.size < count && guard < 24) {
-    seed = hash(`${date}#${seed}#${held.size}`);
-    held.add(SLOT_HOURS[seed % SLOT_HOURS.length] as number);
-    guard += 1;
-  }
-
-  return [...held];
-}
-
-/** Slots the visitor may not book: real bookings plus rotating holds. */
-export function unavailableKeys(
-  slots: Slot[],
-  bookedKeys: readonly string[],
-  now: number,
-): Set<string> {
+/** Slots the visitor may not book: real bookings plus the rotating holds. */
+export function unavailableKeys(slots: Slot[], bookedKeys: readonly string[]): Set<string> {
   const blocked = new Set(bookedKeys);
-  const cache = new Map<string, number[]>();
+  const weeks = new Map<string, Set<string>>();
 
   for (const slot of slots) {
-    let held = cache.get(slot.date);
+    const week = weekStartKey(slot.date);
+    let held = weeks.get(week);
     if (!held) {
-      held = heldHoursForDate(slot.date, now);
-      cache.set(slot.date, held);
+      held = heldKeysForWeek(week);
+      weeks.set(week, held);
     }
-    if (held.includes(slot.hour)) blocked.add(slotKey(slot.date, slot.hour));
+    if (held.has(`${weekdayOffset(slot.date)}T${slot.hour}`)) {
+      blocked.add(slotKey(slot.date, slot.hour));
+    }
   }
 
   return blocked;
@@ -178,6 +215,56 @@ export function isValidSlot(date: string, hour: number) {
   if (!SLOT_HOURS.includes(hour)) return false;
   if (!(CONSULTATION.weekdays as readonly number[]).includes(weekdayIndex(date))) return false;
   return slotStartUtc(date, hour) > Date.now() + CONSULTATION.leadHours * 3_600_000;
+}
+
+/* ------------------------------------------------------------------ the form
+ * Choice lists for the booking form. The same lists label the values in the
+ * notification email, so the studio reads what the visitor actually picked.
+ */
+
+export type SlotOption = { value: string; label: string };
+
+export const ENGAGEMENT_OPTIONS: SlotOption[] = [
+  { value: "website", label: "Website or marketing site" },
+  { value: "application", label: "Mobile or web application" },
+  { value: "system", label: "Business system, CRM or booking engine" },
+  { value: "improvement", label: "Improving an existing product" },
+  { value: "data", label: "Data, reporting or integrations" },
+  { value: "advisory", label: "Technical review or advisory" },
+  { value: "other", label: "Something else" },
+];
+
+export const BUDGET_OPTIONS: SlotOption[] = [
+  { value: "under-50k", label: "Under R50 000" },
+  { value: "50k-150k", label: "R50 000 – R150 000" },
+  { value: "150k-400k", label: "R150 000 – R400 000" },
+  { value: "over-400k", label: "R400 000 or more" },
+  { value: "unsure", label: "Not sure yet" },
+  { value: "prefer-not", label: "Prefer to discuss" },
+];
+
+export const TIMELINE_OPTIONS: SlotOption[] = [
+  { value: "asap", label: "As soon as possible" },
+  { value: "1-3-months", label: "Within one to three months" },
+  { value: "3-6-months", label: "Within three to six months" },
+  { value: "exploring", label: "Exploring, no fixed date" },
+];
+
+export const SOURCE_OPTIONS: SlotOption[] = [
+  { value: "referral", label: "Referral from someone I know" },
+  { value: "search", label: "Search engine" },
+  { value: "linkedin", label: "LinkedIn" },
+  { value: "society", label: "Software Development Society" },
+  { value: "portfolio", label: "Our portfolio or project sites" },
+  { value: "other", label: "Somewhere else" },
+];
+
+export function optionLabel(options: readonly SlotOption[], value: string | undefined) {
+  return options.find((option) => option.value === value)?.label ?? "—";
+}
+
+export function isOption(options: readonly SlotOption[], value: string) {
+  return options.some((option) => option.value === value);
 }
 
 /* ------------------------------------------------------------------ display */
@@ -212,7 +299,7 @@ export function formatShortDate(date: string) {
 }
 
 export function weekdayName(date: string) {
-  return DAY_NAMES[weekdayIndex(date)] ?? "Thursday";
+  return DAY_NAMES[weekdayIndex(date)] ?? "Monday";
 }
 
 export function groupByDate<T extends { date: string }>(items: T[]): Array<[string, T[]]> {

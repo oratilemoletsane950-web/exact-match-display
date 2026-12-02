@@ -9,7 +9,7 @@ import { absoluteUrl, MAILTO, SITE } from "@/lib/site";
 
 const TITLE = "Book a Consultation | Obsidian Labs Software";
 const DESCRIPTION =
-  "Book a one-hour consultation with Obsidian Labs Software — Thursdays and Fridays, 12:00 to 16:00 SAST, by telephone or video call. Choose an open slot and the studio confirms the time by email.";
+  "Book a one-hour video consultation with Obsidian Labs Software — Monday to Friday, 12:00 to 16:00 SAST. Choose an open slot, tell us about the project, and the studio confirms the time by email.";
 
 export const Route = createFileRoute("/book")({
   head: () => ({
@@ -21,6 +21,7 @@ export const Route = createFileRoute("/book")({
         content: [
           "book software consultation South Africa",
           "software developer consultation Bloemfontein",
+          "book a video consultation software studio",
           "book a call Obsidian Labs Software",
         ].join(", "),
       },
@@ -71,12 +72,12 @@ const STEPS = [
   {
     step: "01",
     title: "Pick a slot",
-    body: "Consultations run for one hour on Thursdays and Fridays between 12:00 and 16:00 South African time. Open slots are shown in ivory; taken slots are grey.",
+    body: "Consultations run for one hour, by video call, Monday to Friday between 12:00 and 16:00 South African time. Open slots are shown in ivory; taken slots are grey.",
   },
   {
     step: "02",
-    title: "Tell us who you are",
-    body: "Name, email and either a telephone number or a request for a video call. A sentence about the project helps us prepare properly.",
+    title: "Tell us about the project",
+    body: "Your name, work email, company and role, the kind of work this is, your budget and timing, and a few sentences about what the software has to do. The more context you give, the more useful the hour is.",
   },
   {
     step: "03",
@@ -98,15 +99,15 @@ function BookPage() {
             <>
               One hour.
               <br />
-              Telephone or video.
+              Face to face, by video.
             </>
           }
           lead="A working conversation about the business, what the software has to do and what a realistic first release looks like. No obligation, no sales script — the same person who would build it takes the call."
           meta={[
-            { label: "Days", value: "Thursdays & Fridays" },
+            { label: "Days", value: "Monday to Friday" },
             { label: "Hours", value: "12:00 – 16:00 SAST" },
             { label: "Length", value: "60 minutes" },
-            { label: "Format", value: "Phone or video call" },
+            { label: "Format", value: "Video call" },
           ]}
         />
 

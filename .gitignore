@@ -16,6 +16,11 @@ dist-ssr
 .nitro
 *.local
 
+# Secrets — set these in the host's environment, never in the repository
+.env
+.env.*
+!.env.example
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars

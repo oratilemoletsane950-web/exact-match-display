@@ -13,16 +13,21 @@
 import { createServerFn } from "@tanstack/react-start";
 
 import {
+  BUDGET_OPTIONS,
   CONSULTATION,
+  ENGAGEMENT_OPTIONS,
+  SLOT_HOURS,
+  SOURCE_OPTIONS,
+  TIMELINE_OPTIONS,
   isValidSlot,
+  isOption,
   slotKey,
+  slotStartUtc,
   upcomingSlots,
   unavailableKeys,
   type Slot,
 } from "./booking";
 import { notifyStudioOfBooking, type BookingDetails } from "./email.server";
-
-type BookingFormat = "phone" | "video";
 
 type BookingRecord = BookingDetails & { createdAt: string };
 
@@ -32,9 +37,15 @@ type BookingInput = {
   name: string;
   email: string;
   company?: string | undefined;
+  role?: string | undefined;
   phone?: string | undefined;
-  format: BookingFormat;
-  notes?: string | undefined;
+  country?: string | undefined;
+  engagement: string;
+  budget?: string | undefined;
+  timeline: string;
+  source?: string | undefined;
+  notes: string;
+  links?: string | undefined;
   /** Honeypot — must stay empty. */
   website?: string | undefined;
   consent?: boolean | undefined;
@@ -42,9 +53,18 @@ type BookingInput = {
 
 const memory = new Map<string, BookingRecord>();
 
+/**
+ * Slots that must never block the calendar again. `2027-01-08T15` held a test
+ * booking (`OL-MX3M6OCS`) made while the calendar was being built; it was never
+ * a real appointment, so it is deleted the first time availability is read and
+ * the hour becomes bookable again.
+ */
+const RETIRED_SLOT_KEYS: readonly string[] = ["2027-01-08T15"];
+
 type BlobStore = {
   get: (key: string) => Promise<unknown>;
   setJSON: (key: string, value: unknown, options?: { onlyIfNew?: boolean }) => Promise<unknown>;
+  delete: (key: string) => Promise<unknown>;
   list: (options?: { prefix?: string }) => Promise<{ blobs: Array<{ key: string }> }>;
 };
 
@@ -72,13 +92,50 @@ async function getStore(): Promise<BlobStore | null> {
   return storePromise;
 }
 
+/** A key is stale once its hour has finished, so it never holds a slot again. */
+function isPastSlotKey(key: string, now: number) {
+  const [date, hour] = key.split("T");
+  if (!date || !hour) return false;
+  const start = slotStartUtc(date, Number(hour));
+  return Number.isFinite(start) && start + 3_600_000 < now;
+}
+
+async function dropSlot(store: BlobStore, key: string) {
+  try {
+    await store.delete(`slot-${key}`);
+  } catch (error) {
+    console.error("[booking] could not release slot", key, error);
+  }
+}
+
 async function bookedSlotKeys(): Promise<string[]> {
   const store = await getStore();
-  if (!store) return [...memory.keys()];
+  const now = Date.now();
+  const retired = new Set(RETIRED_SLOT_KEYS);
+
+  if (!store) {
+    for (const [key, record] of [...memory]) {
+      if (isPastSlotKey(key, now) || retired.has(key) || retired.has(record.id)) {
+        memory.delete(key);
+      }
+    }
+    return [...memory.keys()];
+  }
 
   try {
     const { blobs } = await store.list({ prefix: "slot-" });
-    return blobs.map((blob) => blob.key.replace(/^slot-/, ""));
+    const keys = blobs.map((blob) => blob.key.replace(/^slot-/, ""));
+    const live: string[] = [];
+
+    for (const key of keys) {
+      if (retired.has(key) || isPastSlotKey(key, now)) {
+        await dropSlot(store, key);
+        continue;
+      }
+      live.push(key);
+    }
+
+    return live;
   } catch (error) {
     console.error("[booking] could not list booked slots", error);
     return [];
@@ -107,11 +164,23 @@ async function claimSlot(key: string, record: BookingRecord): Promise<boolean> {
 /* ------------------------------------------------------------------ helpers */
 
 function clean(value: unknown, max: number): string {
-  return typeof value === "string" ? value.trim().slice(0, max) : "";
+  return typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, max) : "";
+}
+
+/** Multi-line answers keep their line breaks but lose leading whitespace. */
+function cleanBlock(value: unknown, max: number): string {
+  return typeof value === "string"
+    ? value
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .join("\n")
+        .slice(0, max)
+    : "";
 }
 
 function validEmail(value: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+  return value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
 }
 
 function parseInput(input: unknown): BookingInput {
@@ -120,6 +189,7 @@ function parseInput(input: unknown): BookingInput {
 
   const date = clean(raw["date"], 10);
   const hour = Number(raw["hour"]);
+  if (!SLOT_HOURS.includes(hour)) throw new Error("slot-unavailable");
   if (!isValidSlot(date, hour)) throw new Error("slot-unavailable");
 
   const name = clean(raw["name"], 120);
@@ -128,9 +198,17 @@ function parseInput(input: unknown): BookingInput {
   const email = clean(raw["email"], 254).toLowerCase();
   if (!validEmail(email)) throw new Error("email-invalid");
 
-  const format = raw["format"] === "video" ? "video" : "phone";
-  const phone = clean(raw["phone"], 40);
-  if (format === "phone" && phone.length < 6) throw new Error("phone-required");
+  const engagement = clean(raw["engagement"], 40);
+  if (!isOption(ENGAGEMENT_OPTIONS, engagement)) throw new Error("engagement-required");
+
+  const timeline = clean(raw["timeline"], 40);
+  if (!isOption(TIMELINE_OPTIONS, timeline)) throw new Error("timeline-required");
+
+  const budget = clean(raw["budget"], 40);
+  const source = clean(raw["source"], 40);
+
+  const notes = cleanBlock(raw["notes"], 2000);
+  if (notes.length < 20) throw new Error("notes-required");
 
   return {
     date,
@@ -138,9 +216,15 @@ function parseInput(input: unknown): BookingInput {
     name,
     email,
     company: clean(raw["company"], 160) || undefined,
-    phone: phone || undefined,
-    format,
-    notes: clean(raw["notes"], 2000) || undefined,
+    role: clean(raw["role"], 120) || undefined,
+    phone: clean(raw["phone"], 40) || undefined,
+    country: clean(raw["country"], 80) || undefined,
+    engagement,
+    budget: isOption(BUDGET_OPTIONS, budget) ? budget : undefined,
+    timeline,
+    source: isOption(SOURCE_OPTIONS, source) ? source : undefined,
+    notes,
+    links: cleanBlock(raw["links"], 600) || undefined,
     website: clean(raw["website"], 80),
     consent: raw["consent"] === true,
   };
@@ -152,7 +236,7 @@ export const getAvailability = createServerFn({ method: "GET" }).handler(async (
   const now = Date.now();
   const slots = upcomingSlots(now);
   const booked = await bookedSlotKeys();
-  const blocked = unavailableKeys(slots, booked, now);
+  const blocked = unavailableKeys(slots, booked);
 
   const days = new Map<string, Array<{ hour: number; status: "open" | "booked" }>>();
   for (const slot of slots) {
@@ -192,9 +276,16 @@ export const bookConsultation = createServerFn({ method: "POST" })
       name: data.name,
       email: data.email,
       company: data.company,
+      role: data.role,
       phone: data.phone,
-      format: data.format,
+      country: data.country,
+      engagement: data.engagement,
+      budget: data.budget,
+      timeline: data.timeline,
+      source: data.source,
       notes: data.notes,
+      links: data.links,
+      format: "video",
       createdAt: new Date().toISOString(),
     };
 

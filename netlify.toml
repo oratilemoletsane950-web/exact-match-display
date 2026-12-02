@@ -11,3 +11,29 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Security headers applied to every response.
+#
+# The site is static plus one booking endpoint, so the policy can stay tight:
+# own scripts and styles, Google Fonts for type, Google Analytics for the
+# measurement tag. Everything else — frames, plugins, form targets — is closed.
+# Secrets are never part of this build: SMTP credentials live only in Netlify's
+# environment variables (Site configuration -> Environment variables) and are
+# read at send time on the server.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    X-Permitted-Cross-Domain-Policies = "none"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; frame-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests"
+
+# Never cache the HTML of the booking page: availability changes per request.
+[[headers]]
+  for = "/book"
+  [headers.values]
+    Cache-Control = "no-store"
