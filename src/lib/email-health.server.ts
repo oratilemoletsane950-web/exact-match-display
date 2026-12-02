@@ -113,9 +113,11 @@ export async function checkTransportLive(): Promise<LiveCheck> {
         port: smtp.port,
         secure: smtp.secure,
         auth: { user: smtp.user, pass: smtp.pass },
-        connectionTimeout: 6_000,
-        greetingTimeout: 6_000,
-        socketTimeout: 9_000,
+        // Short, because this runs inside a serverless function: a hung
+        // provider should fail the check, not the page.
+        connectionTimeout: 4_000,
+        greetingTimeout: 4_000,
+        socketTimeout: 8_000,
       });
 
       try {
