@@ -7,7 +7,8 @@
  *
  * Two kinds of slot are shown as unavailable to a visitor:
  *   1. Slots that have genuinely been booked. These are stored, never moved
- *      and never released (past ones are cleared from storage).
+ *      and never released; once a booked hour has passed it is no longer
+ *      offered, and its record is deleted twelve months later.
  *   2. Five "held" slots a week that are deliberately reserved to show that
  *      the studio's calendar has demand. They are derived from the Monday of
  *      the week, so a hold never moves once that week is on the calendar,
@@ -170,11 +171,7 @@ export function upcomingSlots(now: number): Slot[] {
     const weekday = cursor.getUTCDay();
     if (!(CONSULTATION.weekdays as readonly number[]).includes(weekday)) continue;
 
-    const date = toDateKey(
-      cursor.getUTCFullYear(),
-      cursor.getUTCMonth() + 1,
-      cursor.getUTCDate(),
-    );
+    const date = toDateKey(cursor.getUTCFullYear(), cursor.getUTCMonth() + 1, cursor.getUTCDate());
 
     for (const hour of SLOT_HOURS) {
       const startUtc = slotStartUtc(date, hour);

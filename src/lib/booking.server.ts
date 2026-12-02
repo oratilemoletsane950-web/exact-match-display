@@ -12,7 +12,8 @@
  * Records are kept for twelve months after the consultation, as the privacy
  * policy promises, whether or not the slot has already passed. Availability
  * only ever lists hours still to come, so an old record is kept for the studio
- * without being shown to anyone.
+ * without being shown to anyone, and the scheduled sweep in
+ * `netlify/functions/booking-retention.ts` is what deletes it at twelve months.
  */
 
 import { createServerFn } from "@tanstack/react-start";
@@ -27,12 +28,12 @@ import {
   isValidSlot,
   isOption,
   slotKey,
-  slotStartUtc,
   upcomingSlots,
   unavailableKeys,
   type Slot,
 } from "./booking";
-import { BOOKING_THROTTLE, SlidingWindow, isBeyondRetention } from "./booking-guard";
+import { BOOKING_THROTTLE, SlidingWindow } from "./booking-guard";
+import { BOOKING_STORE, isExpiredSlotKey } from "./booking-retention";
 import { notifyStudioOfBooking, type BookingDetails } from "./email.server";
 
 type BookingRecord = BookingDetails & { createdAt: string };
@@ -58,15 +59,6 @@ type BookingInput = {
 };
 
 const memory = new Map<string, BookingRecord>();
-
-/**
- * Slots that must never block the calendar again. `2027-01-08T15` held the
- * studio's own test booking (`OL-MX3M6OCS`) made while the calendar was being
- * built; it was never a real appointment, so it is deleted the first time
- * availability is read and the hour becomes bookable again. Only studio test
- * records belong here — visitor bookings are kept for their full retention.
- */
-const RETIRED_SLOT_KEYS: readonly string[] = ["2027-01-08T15"];
 
 /** One window per connection, plus a ceiling for the whole instance. */
 const connectionWindow = new SlidingWindow(
@@ -104,7 +96,7 @@ async function getStore(): Promise<BlobStore | null> {
         const mod = (await import("@netlify/blobs")) as {
           getStore: (options: { name: string; consistency?: string }) => BlobStore;
         };
-        return mod.getStore({ name: "consultation-bookings", consistency: "strong" });
+        return mod.getStore({ name: BOOKING_STORE, consistency: "strong" });
       } catch (error) {
         console.error("[booking] Netlify Blobs unavailable, falling back to memory", error);
         return null;
@@ -112,14 +104,6 @@ async function getStore(): Promise<BlobStore | null> {
     })();
   }
   return storePromise;
-}
-
-/** True once a stored slot is older than the twelve-month retention period. */
-function isExpiredSlotKey(key: string, now: number) {
-  const [date, hour] = key.split("T");
-  if (!date || !hour) return false;
-  const start = slotStartUtc(date, Number(hour));
-  return Number.isFinite(start) && isBeyondRetention(start, now);
 }
 
 /**
@@ -160,13 +144,10 @@ async function dropSlot(store: BlobStore, key: string) {
 async function bookedSlotKeys(): Promise<string[]> {
   const store = await getStore();
   const now = Date.now();
-  const retired = new Set(RETIRED_SLOT_KEYS);
 
   if (!store) {
-    for (const [key, record] of [...memory]) {
-      if (retired.has(key) || retired.has(record.id) || isExpiredSlotKey(key, now)) {
-        memory.delete(key);
-      }
+    for (const key of [...memory.keys()]) {
+      if (isExpiredSlotKey(key, now)) memory.delete(key);
     }
     return [...memory.keys()];
   }
@@ -177,10 +158,11 @@ async function bookedSlotKeys(): Promise<string[]> {
     const live: string[] = [];
 
     for (const key of keys) {
-      // Past consultations stay stored for their retention period; they are
-      // simply never offered again because availability only lists future
-      // hours. Only studio test slots and expired records are removed.
-      if (retired.has(key) || isExpiredSlotKey(key, now)) {
+      // Past consultations stay stored for their full retention period; they
+      // are simply never offered again because availability only lists future
+      // hours. Only an expired record is removed here, alongside the weekly
+      // sweep that guarantees the deletion happens.
+      if (isExpiredSlotKey(key, now)) {
         await dropSlot(store, key);
         continue;
       }
