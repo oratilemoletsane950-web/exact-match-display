@@ -8,6 +8,11 @@
  * Storage: Netlify Blobs when the app runs on Netlify (strong consistency, one
  * key per slot so two visitors cannot claim the same hour), and an in-process
  * map for local development.
+ *
+ * Records are kept for twelve months after the consultation, as the privacy
+ * policy promises, whether or not the slot has already passed. Availability
+ * only ever lists hours still to come, so an old record is kept for the studio
+ * without being shown to anyone.
  */
 
 import { createServerFn } from "@tanstack/react-start";
@@ -27,6 +32,7 @@ import {
   unavailableKeys,
   type Slot,
 } from "./booking";
+import { BOOKING_THROTTLE, SlidingWindow, isBeyondRetention } from "./booking-guard";
 import { notifyStudioOfBooking, type BookingDetails } from "./email.server";
 
 type BookingRecord = BookingDetails & { createdAt: string };
@@ -54,12 +60,28 @@ type BookingInput = {
 const memory = new Map<string, BookingRecord>();
 
 /**
- * Slots that must never block the calendar again. `2027-01-08T15` held a test
- * booking (`OL-MX3M6OCS`) made while the calendar was being built; it was never
- * a real appointment, so it is deleted the first time availability is read and
- * the hour becomes bookable again.
+ * Slots that must never block the calendar again. `2027-01-08T15` held the
+ * studio's own test booking (`OL-MX3M6OCS`) made while the calendar was being
+ * built; it was never a real appointment, so it is deleted the first time
+ * availability is read and the hour becomes bookable again. Only studio test
+ * records belong here — visitor bookings are kept for their full retention.
  */
 const RETIRED_SLOT_KEYS: readonly string[] = ["2027-01-08T15"];
+
+/** One window per connection, plus a ceiling for the whole instance. */
+const connectionWindow = new SlidingWindow(
+  BOOKING_THROTTLE.perConnection.max,
+  BOOKING_THROTTLE.perConnection.windowMs,
+);
+const connectionHourlyWindow = new SlidingWindow(
+  BOOKING_THROTTLE.perConnectionHourly.max,
+  BOOKING_THROTTLE.perConnectionHourly.windowMs,
+);
+const instanceWindow = new SlidingWindow(
+  BOOKING_THROTTLE.instanceHourly.max,
+  BOOKING_THROTTLE.instanceHourly.windowMs,
+  64,
+);
 
 type BlobStore = {
   get: (key: string) => Promise<unknown>;
@@ -92,12 +114,39 @@ async function getStore(): Promise<BlobStore | null> {
   return storePromise;
 }
 
-/** A key is stale once its hour has finished, so it never holds a slot again. */
-function isPastSlotKey(key: string, now: number) {
+/** True once a stored slot is older than the twelve-month retention period. */
+function isExpiredSlotKey(key: string, now: number) {
   const [date, hour] = key.split("T");
   if (!date || !hour) return false;
   const start = slotStartUtc(date, Number(hour));
-  return Number.isFinite(start) && start + 3_600_000 < now;
+  return Number.isFinite(start) && isBeyondRetention(start, now);
+}
+
+/**
+ * A stable key for the caller, short enough to hold in memory and never the
+ * raw address. Netlify sets the connection address; the forwarded header is
+ * the fallback for other hosts. Null means the address could not be trusted,
+ * in which case only the instance-wide ceiling applies.
+ */
+async function connectionKey(): Promise<string | null> {
+  try {
+    const { getRequest } = await import("@tanstack/react-start/server");
+    const headers = getRequest().headers;
+    const raw = (headers.get("x-nf-client-connection-ip") ?? headers.get("x-forwarded-for") ?? "")
+      .split(",")[0]
+      ?.trim();
+    if (!raw) return null;
+
+    // Non-cryptographic hash: this is a throttle bucket, not a record.
+    let hash = 2166136261;
+    for (let i = 0; i < raw.length; i += 1) {
+      hash ^= raw.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0).toString(36);
+  } catch {
+    return null;
+  }
 }
 
 async function dropSlot(store: BlobStore, key: string) {
@@ -115,7 +164,7 @@ async function bookedSlotKeys(): Promise<string[]> {
 
   if (!store) {
     for (const [key, record] of [...memory]) {
-      if (isPastSlotKey(key, now) || retired.has(key) || retired.has(record.id)) {
+      if (retired.has(key) || retired.has(record.id) || isExpiredSlotKey(key, now)) {
         memory.delete(key);
       }
     }
@@ -128,7 +177,10 @@ async function bookedSlotKeys(): Promise<string[]> {
     const live: string[] = [];
 
     for (const key of keys) {
-      if (retired.has(key) || isPastSlotKey(key, now)) {
+      // Past consultations stay stored for their retention period; they are
+      // simply never offered again because availability only lists future
+      // hours. Only studio test slots and expired records are removed.
+      if (retired.has(key) || isExpiredSlotKey(key, now)) {
         await dropSlot(store, key);
         continue;
       }
@@ -267,6 +319,17 @@ export const bookConsultation = createServerFn({ method: "POST" })
     // Honeypot fields are filled by bots and never by people.
     if (data.website) return { ok: false as const, error: "rejected" as const };
     if (!data.consent) return { ok: false as const, error: "consent-required" as const };
+
+    // A real visitor sends one request; a script filling the calendar stops
+    // here long before it can hold more than a handful of hours.
+    const now = Date.now();
+    const connection = await connectionKey();
+    const allowedByConnection =
+      connection === null ||
+      (connectionWindow.take(connection, now) && connectionHourlyWindow.take(connection, now));
+    if (!allowedByConnection || !instanceWindow.take("instance", now)) {
+      return { ok: false as const, error: "rate-limited" as const };
+    }
 
     const key = slotKey(data.date, data.hour);
     const record: BookingRecord = {

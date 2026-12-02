@@ -129,6 +129,8 @@ export function BookingWidget() {
             "Please add a few sentences about what you would like to discuss (at least 20 characters).",
           "consent-required": "Please agree to the privacy notice so we can store your booking.",
           "slot-unavailable": "That time is no longer available. Please pick another slot.",
+          "rate-limited":
+            "Too many requests from this connection. Please wait a few minutes, or email the studio at continentalobsidian@gmail.com.",
           rejected: "The booking could not be accepted. Please try again or email the studio.",
         };
         setFormError(messages[result.error] ?? "Something went wrong. Please try again.");
