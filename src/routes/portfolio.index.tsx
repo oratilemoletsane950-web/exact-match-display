@@ -5,6 +5,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Reveal, Section } from "@/components/site/primitives";
+import { PORTFOLIO_FONT_LINKS } from "@/lib/portfolio/fonts";
 import { ALL_TEMPLATES, GROUPS, TOTAL_TEMPLATES } from "@/lib/portfolio/groups";
 import { FONTS } from "@/lib/portfolio/themes";
 import { absoluteUrl, MAILTO, SITE } from "@/lib/site";
@@ -36,7 +37,7 @@ export const Route = createFileRoute("/portfolio/")({
       { name: "twitter:description", content: DESCRIPTION },
       { name: "twitter:image", content: absoluteUrl("/images/portfolio/banking.jpg") },
     ],
-    links: [{ rel: "canonical", href: absoluteUrl("/portfolio") }],
+    links: [{ rel: "canonical", href: absoluteUrl("/portfolio") }, ...PORTFOLIO_FONT_LINKS],
     scripts: [
       {
         type: "application/ld+json",

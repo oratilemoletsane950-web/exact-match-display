@@ -29,6 +29,14 @@ export function SiteFooter() {
             >
               {SITE.email}
             </a>
+            {SITE.phoneDisplay && (
+              <a
+                href={SITE.phoneHref}
+                className="link-underline hover:link-underline-hover mt-2 block text-sm text-[#c9ab77]"
+              >
+                {SITE.phoneDisplay}
+              </a>
+            )}
             <p className="label-mono mt-4 text-muted-foreground">
               {SITE.city}, {SITE.region}, {SITE.country}
             </p>

@@ -62,6 +62,7 @@ export const Route = createFileRoute("/contact")({
               "@type": "ContactPoint",
               contactType: "sales",
               email: SITE.email,
+              ...(SITE.phoneDisplay ? { telephone: SITE.phoneDisplay } : {}),
               areaServed: "ZA",
               availableLanguage: ["en", "af"],
             },
@@ -92,6 +93,7 @@ function ContactPage() {
           lead="Email is the fastest way to reach the studio. Send a short description of the business, what the website or system needs to do, and any deadline you are working towards."
           meta={[
             { label: "Email", value: SITE.email },
+            ...(SITE.phoneDisplay ? [{ label: "Telephone", value: SITE.phoneDisplay }] : []),
             { label: "Studio", value: `${SITE.city}, ${SITE.region}` },
             { label: "Response", value: "Within one business day" },
             { label: "Languages", value: "English · Afrikaans" },

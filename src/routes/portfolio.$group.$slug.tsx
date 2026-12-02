@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { TemplateRenderer } from "@/components/portfolio/TemplateRenderer";
+import { PORTFOLIO_FONT_LINKS } from "@/lib/portfolio/fonts";
 import { getTemplate } from "@/lib/portfolio/groups";
 import { absoluteUrl, SITE } from "@/lib/site";
 
@@ -34,7 +35,10 @@ export const Route = createFileRoute("/portfolio/$group/$slug")({
         { name: "twitter:image", content: absoluteUrl(group.image) },
         { name: "robots", content: "index, follow" },
       ],
-      links: [{ rel: "canonical", href: absoluteUrl(`/portfolio/${group.slug}/${tpl.slug}`) }],
+      links: [
+        { rel: "canonical", href: absoluteUrl(`/portfolio/${group.slug}/${tpl.slug}`) },
+        ...PORTFOLIO_FONT_LINKS,
+      ],
       scripts: [
         {
           type: "application/ld+json",

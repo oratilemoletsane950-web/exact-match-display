@@ -6,10 +6,35 @@
  */
 
 /**
- * Canonical origin. Update this single constant if the production domain
- * differs — canonicals, Open Graph URLs, JSON-LD and the sitemap all use it.
+ * Canonical origin, set at build time.
+ *
+ * Set SITE_URL (and VITE_SITE_URL, which reaches the browser bundle) to the
+ * production domain on the host and redeploy: canonicals, Open Graph URLs,
+ * JSON-LD, the sitemap and robots.txt all follow it. Nothing in the code has
+ * to change. Left unset, it falls back to the current Netlify address.
  */
-export const SITE_URL = "https://obsidianlabssoftware.netlify.app";
+const FALLBACK_SITE_URL = "https://obsidianlabssoftware.netlify.app";
+
+const env = import.meta.env as Record<string, string | undefined> | undefined;
+
+function normaliseOrigin(value: string | undefined): string {
+  const trimmed = (value ?? "").trim().replace(/\/+$/, "");
+  if (!trimmed) return FALLBACK_SITE_URL;
+  try {
+    const parsed = new URL(trimmed);
+    if (!/^https?:$/.test(parsed.protocol)) return FALLBACK_SITE_URL;
+    return parsed.origin;
+  } catch {
+    return FALLBACK_SITE_URL;
+  }
+}
+
+export const SITE_URL = normaliseOrigin(env?.["VITE_SITE_URL"] ?? env?.["SITE_URL"]);
+
+/** A studio telephone number, also a build setting because it is public content. */
+export const SITE_PHONE = (env?.["VITE_SITE_PHONE"] ?? "").trim();
+
+export const SITE_PHONE_HREF = SITE_PHONE ? `tel:${SITE_PHONE.replace(/[^\d+]/g, "")}` : "";
 
 export const SITE = {
   name: "Obsidian Labs",
@@ -23,7 +48,8 @@ export const SITE = {
   country: "South Africa",
   countryCode: "ZA",
   email: "continentalobsidian@gmail.com",
-  phoneDisplay: "",
+  phoneDisplay: SITE_PHONE,
+  phoneHref: SITE_PHONE_HREF,
   url: SITE_URL,
   description:
     "Obsidian Labs Software is a software development company in Bloemfontein, South Africa. We build custom websites, web applications, SaaS platforms and business systems for companies across South Africa and internationally.",
